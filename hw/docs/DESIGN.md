@@ -112,7 +112,8 @@ sequenceDiagram
   participant G as upstream (GPU 0 / GPU 1)
   actor R as reviewer1
   S->>W: POST /api/submit (files[], urgent)
-  W->>DB: BEGIN · lock · ตรวจ G1 G2 G3 · นับ P (G6)
+  W->>W: ตรวจ G1 G2 G3 (ยังไม่แตะ DB)
+  W->>DB: BEGIN · advisory lock · นับ P (G6)
   alt ผิดกติกา
     W-->>S: 400 / 429 + Retry-After · ไม่บันทึกอะไร
   else ผ่าน
@@ -150,12 +151,12 @@ stateDiagram-v2
   PROCESSING --> INVALID: 200 · R4
   PROCESSING --> QUEUED: ล้มเหลว · attempts < 3
   PROCESSING --> ERROR: ล้มเหลว · attempts = 3
-  OK --> OK: override (reviewer · reason ≥ 10)
-  OK --> WARN: override
-  WARN --> OK: override
-  WARN --> ALERT: override
-  ALERT --> WARN: override
-  INVALID --> OK: override
+  note right of ALERT
+    override โดย reviewer1 (reason ≥ 10 ตัวอักษร)
+    เปลี่ยนจาก OK WARN ALERT INVALID
+    ไปสถานะใดก็ได้ในกลุ่มเดียวกัน
+    original_status ไม่เปลี่ยน
+  end note
   OK --> [*]
   WARN --> [*]
   ALERT --> [*]
@@ -163,7 +164,7 @@ stateDiagram-v2
   ERROR --> [*]: ผู้ส่งงานส่งรายการใหม่ได้
 ```
 
-การแก้ผลเปลี่ยนจากสถานะสุดท้ายใด ๆ (`OK` `WARN` `ALERT` `INVALID`) ไปสถานะสุดท้ายอื่นได้ · `original_status` ไม่เปลี่ยน
+**การแก้ผล (G8):** `reviewer1` เปลี่ยนสถานะจาก `OK` `WARN` `ALERT` `INVALID` ไปเป็นสถานะใดก็ได้ใน 4 ค่านี้ (เช่น `ALERT → OK` · `OK → INVALID`) · `original_status` ไม่เปลี่ยน · รายการ `ERROR` แก้ผลไม่ได้ (ผู้ส่งงานส่งใหม่แทน) · ไดอะแกรมแสดงด้วย note เดียวเพื่อไม่ให้เส้นรก
 
 ---
 
@@ -264,6 +265,17 @@ server {
 - `X-Upstream` ในโหมดจำลองเป็น IP:พอร์ตของ container (เช่น `172.18.0.4:8000`) · `upstream-row` ได้ 2 แถวตามที่ V15 ต้องการ
 - `proxy_connect_timeout 2s` ทำให้เมื่อ `docker compose stop mock-ai-1` คำขอย้ายไป `mock-ai-0` เร็ว (V16)
 
+
+### 5.6 สคริปต์วัดผลและ loadgen (รันบนเครื่องที่เช่า · ไม่ผ่าน Dispatcher)
+- **ยิงผ่าน NGINX เสมอ** `http://127.0.0.1:8080/v1/detect` พร้อม Bearer · ห้ามเรียก upstream ตรง
+- `run_eval.py` · ลำดับ `ORDER` · 1 คำขอต่อ 1 รายการ · ส่งพร้อมกัน 4 · timeout 60 วิ · **ไม่ลองซ้ำ ไม่ตัดทิ้ง** (ต่างจาก Dispatcher ที่ลองซ้ำตาม G5)
+- 1 บรรทัดต่อ 1 `id` ครบตาม `manifest.csv` · ฟิลด์: `tag` `id` `model` (`baseline`/`trained`) `request_id` `x_upstream` `t_send` `t_recv` (ISO 8601 UTC มิลลิวินาที เช่น `2026-12-21T08:15:30.123Z`) `status` (HTTP · 0 เมื่อเชื่อมต่อไม่ได้/timeout) `raw` `answer` `error` · `val_predictions.jsonl` เพิ่ม `truth`
+- `request_id` `x_upstream` อ่านจาก header ของคำตอบตามที่ได้รับ (ไม่สร้างเอง · ไม่มี header → `null`) · `x_upstream` อาจมีหลายที่อยู่คั่นด้วยจุลภาคเมื่อ NGINX ลองซ้ำ ให้บันทึกตามจริง
+- `raw` = `{"boxes":[{"cls","conf","xyxy"}…], "conf_threshold", "imgsz"}` (ทุกกรอบ conf ≥ 0.10) · `answer` = นับกรอบ conf ≥ `conf_threshold` ต่อคลาส → `{"rbc","wbc","plt"}`
+- ล้มเหลว (HTTP ≠ 200 · timeout · แปลงคำตอบไม่ได้) → `answer: null` · `error` = สาเหตุ (`http_<code>` · `timeout` · `connect` · `bad_json`) · `raw: null`
+- เขียนไฟล์ตรงลง `~/hw/results/quality/` (และ `~/hw/results/train/val_predictions.jsonl`) ขณะรัน
+- `loadgen.py` · `loadgen_raw.jsonl` 1 บรรทัดต่อทุกคำขอ (รวม warm-up และ error): `tag` `request_id` `x_upstream` `status` `error` `config` (`c1`/`c2`/`c3`/`failover`) `n` `run` (เริ่ม 1) `user` (เริ่ม 0) `item_id` `level_start` `t_start` `t_first` `t_end` · ผู้ใช้ u ครั้ง j ใช้ `ORDER[(u + j) % len(ORDER)]` · closed-loop think time 0
+
 ---
 
 ## 6. Outbox และ Dispatcher (G3 · G4 · G5 · G6)
@@ -280,15 +292,16 @@ server {
 ### 6.2 เลือกรายการถัดไป (G4) และ `seq`
 ทำใน transaction เดียวที่ถือ `pg_advisory_xact_lock(43)` (เลือกทีละ 1 รายการ แม้มี worker หลายตัว):
 ```text
-has_urgent = มี QUEUED urgent ที่ next_try_at ≤ now
-has_normal = มี QUEUED ปกติ ที่ next_try_at ≤ now
+has_urgent  = มี QUEUED ด่วน ที่ next_try_at ≤ now
+has_normal  = มี QUEUED ปกติ (นับทุกแถว รวมที่รอลองใหม่ next_try_at > now)   # "มีปกติรออยู่" ตาม G4
+ready_normal = มี QUEUED ปกติ ที่ next_try_at ≤ now
 if has_urgent and (not has_normal or state.urgent_streak < 4): เลือกด่วนที่ created_at เก่าสุด · streak += 1
-elif has_normal: เลือกปกติที่ created_at เก่าสุด · streak = 0
-else: ไม่มีงาน
+elif ready_normal: เลือกปกติที่ created_at เก่าสุด · streak = 0
+else: ไม่มีงานรอบนี้ (เช่นครบด่วน 4 แล้วแต่ปกติที่รออยู่ยังไม่ถึงเวลาลองใหม่ · รอสูงสุด 1 วิ)
 SELECT … FOR UPDATE SKIP LOCKED · UPDATE status='PROCESSING', attempts=attempts+1,
        seq = COALESCE(seq, state.next_seq) (และ next_seq+1 เฉพาะเมื่อ seq เดิมว่าง)
 ```
-- `paused=true` (Test API) → ไม่เลือกงาน · `reset` → ล้าง items/overrides/upstream_stats · `next_seq=1` · `streak=0` · `paused=false`
+- `paused=true` (Test API) → ไม่เลือกงาน · `reset` → ล้าง items · batches · overrides · upstream_stats · ตั้ง `next_seq=1` · `urgent_streak=0` · `paused=false` · คงตาราง users (ทำให้รายการแรกหลัง reset ได้ `data-seq=1`)
 - worker พร้อมกัน 8 ตัว (ให้ชุด 30 รายการเสร็จใน 60 วิด้วย mock 200 ms)
 
 ### 6.3 ลองซ้ำ (G5)
@@ -341,11 +354,27 @@ docker compose up -d --build
 | สถานะระบบ | `/telemetry` | `telemetry-pending` · `upstream-row` |
 | ทุกหน้า | — | `build-stamp` (`STUDENT_TAG` · `AI_MODE` · commit สั้น · เวลา UTC · instance id ในโหมด GPU) |
 
-| องค์ประกอบ | แอตทริบิวต์ |
-|---|---|
-| `result-row` | `data-item` (ชื่อไฟล์) · `data-unit` · `data-urgent` · `data-status` · `data-original-status` · `data-seq` · `data-attempts` · `data-upstream` · `data-request-id` |
-| `report-row` | `data-unit` · `data-ok-rate` · `data-alert` (`red`/`none`) · `data-total` · `data-n-ok` · `data-n-warn` · `data-n-alert` · `data-n-invalid` · `data-n-error` |
-| `upstream-row` | `data-upstream` · `data-state` (`up`/`down`) · `data-count` |
+| องค์ประกอบ | แอตทริบิวต์ | ความหมาย (คัดจากโจทย์กลาง) |
+|---|---|---|
+| `result-row` | `data-item` | ชื่อไฟล์ที่อัปโหลดตรงตัว (เว็บไม่เปลี่ยนชื่อ) |
+| | `data-unit` | `U1` / `U2` |
+| | `data-urgent` | `true` / `false` |
+| | `data-status` | สถานะปัจจุบัน (หลังแก้ผล): `QUEUED` `PROCESSING` `OK` `WARN` `ALERT` `INVALID` `ERROR` |
+| | `data-original-status` | สถานะจากโมเดล+กติกาก่อนแก้ผล (ว่างจนกว่าจะได้สถานะสุดท้าย) |
+| | `data-seq` | เลขลำดับที่ Dispatcher หยิบครั้งแรก เริ่มที่ 1 เพิ่มทีละ 1 ทั้งระบบ · ว่างเมื่อยังไม่ถูกหยิบ · ไม่เปลี่ยนเมื่อลองซ้ำ |
+| | `data-attempts` | จำนวนครั้งที่ส่ง 0–3 |
+| | `data-upstream` | ค่า `X-Upstream` ของคำตอบล่าสุด (ว่างถ้ายังไม่มี) |
+| | `data-request-id` | ค่า `X-Request-Id` ของคำตอบล่าสุด |
+| `report-row` (1 แถวต่อหน่วยงาน) | `data-unit` | `U1` / `U2` |
+| | `data-ok-rate` | เช่น `90.0` หรือ `NA` (G9) |
+| | `data-alert` | `red` / `none` (G10) |
+| | `data-total` | จำนวนรายการที่ได้สถานะสุดท้ายแล้ว = OK + WARN + ALERT + INVALID + ERROR (ไม่นับ QUEUED/PROCESSING) |
+| | `data-n-ok` `data-n-warn` `data-n-alert` `data-n-invalid` `data-n-error` | จำนวนแต่ละสถานะ (หลังแก้ผล) ของวันที่เลือก |
+| `upstream-row` (1 แถวต่อ upstream) | `data-upstream` | ค่าเดียวกับ `X-Upstream` |
+| | `data-state` | `up` / `down` · `down` เมื่อคำขอล่าสุดที่ส่งไป upstream นี้ล้มเหลว หรือไม่มีคำตอบจาก upstream นี้ใน 30 วินาทีล่าสุดขณะที่ upstream อื่นมี (§6.4) |
+| | `data-count` | จำนวนคำตอบที่ได้จาก upstream นี้ตั้งแต่ reset |
+| `telemetry-pending` | ข้อความ | จำนวนรายการ **ปกติ** ที่ `QUEUED` + `PROCESSING` (ค่าเดียวกับ P ของ G6) |
+| `build-stamp` | ข้อความ | `STUDENT_TAG` · `AI_MODE` · รหัส commit แบบสั้น · เวลา UTC ของเซิร์ฟเวอร์ · (โหมด GPU) instance id ของ Vast.ai |
 
 - `/results` แสดงทุกรายการที่มีสิทธิ์ในหน้าเดียว ไม่แบ่งหน้า (≥ 300 แถว) รายการใหม่อยู่บน
 - `/report` เปิดมาเป็นวันนี้ (Asia/Bangkok) · `total` = OK+WARN+ALERT+INVALID+ERROR

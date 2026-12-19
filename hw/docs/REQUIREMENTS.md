@@ -29,7 +29,7 @@
 | FR-12 | โหมดจำลอง + Test API | compose service `web` `db` `nginx` `mock-ai-0` `mock-ai-1` · mock อ่านชื่อไฟล์ `r<rbc>_w<wbc>_p<plt>` (อื่น ๆ = `r12_w1_p1`) · `poison` → 500 ทุกครั้ง · `fail2` → 500 สองครั้งแรก · หน่วง `MOCK_DELAY_MS` · `POST /api/test/reset` · `POST /api/test/dispatcher {"paused"}` (ต้องมี `ENABLE_TEST_API=1` + header `X-Test-Key: hw-test-key`) |
 | FR-13 | BUG_MODE | `BUG_MODE=1` ทำให้ 3 กติกาผิดที่ค่าขอบตาม `BUGS-SECRET.md` · ไม่มีคำใบ้บนหน้าเว็บ |
 | FR-14 | เทรนโมเดล | ดาวน์โหลด Roboflow `bccd-ouzjz` v2 (YOLO) · train 255 / val 73 · ไม่ใช้ test 36 · `yolo11s.pt` fine-tune ≥ 10 epoch · seed SEED · `baseline.pt` = จบ epoch 3 · `best.pt` · `conf_threshold` เลือกจาก val · `train-log.csv` `val-log.csv` ตาม schema |
-| FR-15 | Serving + วัดผล | FastAPI micro-batch GPU0 `8101–8104` GPU1 `8201–8204` หลัง NGINX `:8080` `least_conn` · สคริปต์วัดคุณภาพชุดลับ (36 ภาพ) · `loadgen` c1/c2/c3 · failover |
+| FR-15 | Serving + วัดผล | FastAPI micro-batch GPU0 `8101–8104` GPU1 `8201–8204` หลัง NGINX `:8080` `least_conn` · สคริปต์วัดคุณภาพชุดลับ (36 ภาพ · ผ่าน NGINX · ไม่ลองซ้ำ ไม่ตัดทิ้ง · ล้มเหลวบันทึก `answer: null` + `error` · DESIGN §5.6) · `loadgen` c1/c2/c3 · failover |
 
 ---
 
