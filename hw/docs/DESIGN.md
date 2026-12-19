@@ -58,8 +58,6 @@ erDiagram
     bool urgent
     text filename "data-item"
     bytea image
-    int width
-    int height
     text status "QUEUED PROCESSING OK WARN ALERT INVALID ERROR"
     text original_status "สถานะจากโมเดล"
     int attempts "0-3"
@@ -187,7 +185,7 @@ Content-Type: multipart/form-data; boundary=...
 
 file=<ไบต์ของภาพ JPG/PNG ≤ 5 MB> · filename=<ชื่อไฟล์เดิม>
 ```
-- NGINX ตรวจ `Authorization` เทียบค่าใน `include /etc/nginx/hw_key.conf` (ไม่ commit) · ไม่ตรง → 401 (ไม่ส่งต่อ upstream)
+- NGINX ตรวจ `Authorization` เทียบกับ `AI_API_KEY` · ไม่ตรง → 401 (ไม่ส่งต่อ upstream) · โหมด GPU อ่าน key จากไฟล์ที่ไม่ commit (§5.4) · โหมดจำลองอ่านจาก env ของ compose (§5.5)
 - timeout ฝั่ง Dispatcher 60 วินาที (นับจนได้คำตอบครบ)
 
 ### 5.3 Response 200
@@ -208,10 +206,10 @@ Header: `X-Upstream: 127.0.0.1:8203` · `X-Request-Id: <32 hex>`
 - `conf_threshold` 1 ค่าที่เลือกจาก validation และใช้ตลอด (บันทึกใน `train-config.json`)
 - mock ตอบรูปแบบเดียวกัน: สร้างกรอบจำนวนตามชื่อไฟล์ `conf=0.9` · `conf_threshold=0.25` · `imgsz=640`
 
-### 5.4 NGINX (ทั้งโหมด GPU และโหมดจำลอง)
+### 5.4 NGINX โหมด GPU (เครื่องที่เช่า · `hw/app/ai/serve/nginx.conf`)
 ```nginx
 log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-76a-vul8gd';
-access_log /root/hw/results/serving/nginx_access.log hw;   # mock: /var/log/hw/nginx_access.log → hw/app/logs/
+access_log /root/hw/results/serving/nginx_access.log hw;
 error_log  /root/hw/results/serving/nginx_error.log warn;
 upstream detect {
   least_conn;
@@ -227,18 +225,54 @@ server {
     include /etc/nginx/hw_key.conf;          # if ($http_authorization != "Bearer <AI_API_KEY>") { return 401; }
     proxy_pass http://detect;
     proxy_next_upstream error timeout non_idempotent;
+    proxy_connect_timeout 2s;
     proxy_read_timeout 60s;
   }
 }
 ```
-ค่าที่บทเรียนใช้ (รายงานค่าจริงใน `SERVING.md`): 4 process ต่อ GPU · `MAX_BATCH=32` · รอ 5 ms · `max_fails=1 fail_timeout=10s`
+- `hw_key.conf` สร้างบนเครื่องที่เช่าเท่านั้น (ค่าจาก `AI_API_KEY_A`) · **ไม่ commit** · ไฟล์ `nginx.conf` · `nginx_c1.conf` · `nginx_c2.conf` ที่ commit ลง `results/serving/` ใช้ `<AI_API_KEY>` แทนค่าจริง
+- ค่าที่บทเรียนใช้ (รายงานค่าจริงใน `SERVING.md`): 4 process ต่อ GPU · `MAX_BATCH=32` · รอ 5 ms · `max_fails=1 fail_timeout=10s`
+
+### 5.5 NGINX โหมดจำลอง (container `nginx` · `hw/app/nginx/templates/default.conf.template`)
+ต้องเปิดได้ทันทีหลัง `cp .env.example .env && docker compose up -d --build` **โดยไม่มีไฟล์ที่ไม่ได้ commit** จึงอ่าน key จาก env แทนไฟล์ include
+- ใช้ image `nginx:1.27-alpine` · วาง template ที่ `/etc/nginx/templates/default.conf.template` · entrypoint ของ image แทน `${AI_API_KEY}` จาก env ตอนเริ่ม (แทนเฉพาะตัวแปร env ที่มีอยู่ ตัวแปรของ NGINX เช่น `$request_id` ไม่ถูกแทน)
+- compose: service `nginx` ได้ `AI_API_KEY` จาก `.env` · `depends_on: [mock-ai-0, mock-ai-1]` (ให้ resolve ชื่อได้ตอนเริ่ม) · mount `./logs:/var/log/hw`
+- `.env.example` มี `AI_API_KEY=mock-key` และ `AI_BASE_URL=http://nginx:8080` (web ใช้ค่าเดียวกันส่ง Bearer)
+```nginx
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-76a-vul8gd';
+access_log /var/log/hw/nginx_access.log hw;     # → hw/app/logs/nginx_access.log
+error_log  /var/log/hw/nginx_error.log warn;
+upstream detect {
+  least_conn;
+  server mock-ai-0:8000 max_fails=1 fail_timeout=10s;
+  server mock-ai-1:8000 max_fails=1 fail_timeout=10s;
+}
+server {
+  listen 8080;
+  client_max_body_size 32m;
+  add_header X-Request-Id $request_id always;
+  add_header X-Upstream   $upstream_addr always;
+  location /v1/ {
+    if ($http_authorization != "Bearer ${AI_API_KEY}") { return 401; }
+    proxy_pass http://detect;
+    proxy_next_upstream error timeout non_idempotent;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 60s;
+  }
+}
+```
+- `X-Upstream` ในโหมดจำลองเป็น IP:พอร์ตของ container (เช่น `172.18.0.4:8000`) · `upstream-row` ได้ 2 แถวตามที่ V15 ต้องการ
+- `proxy_connect_timeout 2s` ทำให้เมื่อ `docker compose stop mock-ai-1` คำขอย้ายไป `mock-ai-0` เร็ว (V16)
 
 ---
 
 ## 6. Outbox และ Dispatcher (G3 · G4 · G5 · G6)
 
 ### 6.1 รับชุด (G1 G2 G3 G6) แบบ atomic
-1. ตรวจ G1 (1–30) · G2 (ตรวจ magic bytes JPG `FF D8 FF` / PNG `89 50 4E 47` และขนาด ≤ 5,242,880 ไบต์) · G3 (ด่วน ≤ 5) → ผิด → 400 + ข้อความ ไม่แตะ DB
+1. ตรวจ G1 (1–30) · G2 · G3 (ด่วน ≤ 5) → ผิด → 400 + ข้อความ ไม่แตะ DB
+   - **G2 ชนิดไฟล์** ตัดสินจากนามสกุล (`.jpg` `.jpeg` `.png` ไม่สนตัวพิมพ์) **หรือ** MIME `image/jpeg` / `image/png` · **ไม่ตรวจ magic bytes และไม่ decode ภาพในเว็บ** เพราะโหมดจำลองให้ผลจากชื่อไฟล์ และชุดทดสอบของผู้สอนอาจอัปโหลดไฟล์ที่เนื้อไม่ใช่ภาพจริง (เช่นไฟล์เติมไบต์ให้ได้ 5,242,880 ไบต์พอดี)
+   - **G2 ขนาด** ≤ 5,242,880 ไบต์ ต่อไฟล์ (นับไบต์จริงของไฟล์ที่ได้รับ)
+   - รับไฟล์ด้วย App Router route handler `request.formData()` (ไม่ใช้ bodyParser/Server Action ที่จำกัด 1 MB) · ชุด 30 × 5 MiB ≈ 150 MB ต้องรับได้
 2. `BEGIN` → `SELECT pg_advisory_xact_lock(42)` (กันชุดพร้อมกันนับ P ผิด)
 3. ชุดปกติ: `P = count(*) WHERE urgent=false AND status IN ('QUEUED','PROCESSING')` · ถ้า `P + n > 200` → `ROLLBACK` · 429 + `Retry-After = max(60, ceil((P+n-200)/8)*60)`
 4. `INSERT` batch + items (`QUEUED`) → `COMMIT` → 201
@@ -278,7 +312,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 - `GET http://127.0.0.1:3430/api/health` → 200 `{"status":"ok"}` ภายใน 600 วินาที โดยไม่แก้ไฟล์ใด
-- `.env.example`: `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-76a-vul8gd`
+- `.env.example`: `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-76a-vul8gd` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=mock-key` (ค่าสำหรับโหมดจำลองเท่านั้น · ไฟล์ที่ต้องใช้ทั้งหมดอยู่ใน repo ไม่มี include ไฟล์ที่ไม่ commit)
 - service: `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1`
 - NGINX โหมดจำลองใช้ `least_conn` + Failover + `log_format hw` เขียนที่ `hw/app/logs/nginx_access.log` (mount)
 - ชุด 30 รายการได้สถานะสุดท้ายครบภายใน 60 วินาที
@@ -343,7 +377,7 @@ docker compose up -d --build
 hw/app/
 ├── docker-compose.yml · .env.example
 ├── web/            Next.js (app/ · lib/rules.ts · lib/db.ts · lib/auth.ts · dispatcher/ · db/schema.sql · Dockerfile)
-├── nginx/          nginx.conf (mock) · hw_key.conf.example
+├── nginx/          templates/default.conf.template (โหมดจำลอง · §5.5 · key จาก env)
 ├── mock-ai/        server.py (FastAPI · /v1/detect · fail2/poison) · Dockerfile
 ├── logs/           nginx_access.log (mount)
 ├── dashboard/      Live Training Dashboard + capture.py
