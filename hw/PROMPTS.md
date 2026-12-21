@@ -21,4 +21,4 @@
 - สร้าง `hw/plan/blocks.json` จาก template `blocks-a.json` (ไม่แก้เนื้อหา)
 - สร้าง `hw/plan/PLAN.md` ด้วยสคริปต์ที่คำนวณตารางและเส้นทางวิกฤตจาก blocks.json (ไม่พิมพ์ตัวเลขเอง)
 - ภาพ `dag.png` `gantt-plan.png` จาก `make_plan_charts.py` · ตรวจด้วย `check_plan.py` = 11/11 PASS
-- ใช้สกิล dag-planner ตรวจลำดับ: ยังไม่ได้ทำ (ข้ามเพราะ blocks ตรวจแล้ว 11/11)
+- สกิล dag-planner ยังไม่ได้รันตรวจลำดับ (ค้างไว้ ทำได้ภายหลังผ่าน container)
