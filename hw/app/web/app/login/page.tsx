@@ -9,7 +9,8 @@ export default function LoginPage() {
     const form = new FormData(event.currentTarget);
     const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: form.get('username'), password: form.get('password') }) });
     if (!response.ok) { const data = await response.json().catch(() => ({})); setError(data.error || 'เข้าสู่ระบบไม่สำเร็จ'); return; }
-    router.push('/results'); router.refresh();
+    const { user } = await response.json();  // admin can only open /telemetry (G12); everyone else lands on /results
+    router.push(user?.role === 'admin' ? '/telemetry' : '/results'); router.refresh();
   }
   return <main className="login-page"><form onSubmit={submit} aria-label="เข้าสู่ระบบ">
     <h1>เข้าสู่ระบบ BloodCount</h1>
