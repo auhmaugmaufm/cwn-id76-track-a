@@ -32,13 +32,13 @@ export VASTAI=/Users/supitchak/Library/Python/3.12/bin/vastai
 
 ## เตรียม upload bundle ใน HOST ก่อนเช่า
 
-สร้าง tarball ก้อนเดียวจากโค้ด `app/ai` และชุดลับ 36 JPG พร้อม `manifest.csv`; ไฟล์ recorder ส่งแยกด้วย scp และต้องตรวจ hash ก่อนรัน. อย่าส่งชุดลับไปที่อื่น. คำสั่งนี้สมมติว่า shell อยู่ที่ `/Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw` และ source ชุดลับอยู่ตาม path ด้านล่าง.
+สร้าง tarball ก้อนเดียวจากโค้ด `app/ai` `app/dashboard` และชุดลับ 36 JPG พร้อม `manifest.csv`; ไฟล์ recorder ส่งแยกด้วย scp และต้องตรวจ hash ก่อนรัน. อย่าส่งชุดลับไปที่อื่น. คำสั่งนี้สมมติว่า shell อยู่ที่ `/Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw` และ source ชุดลับอยู่ตาม path ด้านล่าง.
 
 ```bash
 # HOST · phase 0 · เตรียม bundle ก่อน create
 cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
 mkdir -p ../../scratch
-tar --exclude=__pycache__ --exclude='*.pyc' --exclude=.pytest_cache -czf ../../scratch/upload-a.tar.gz app/ai -C /Users/supitchak/Works/Workshop/cwn-id76/scratch/p09 hidden_eval
+tar --exclude=__pycache__ --exclude='*.pyc' --exclude=.pytest_cache -czf ../../scratch/upload-a.tar.gz app/ai app/dashboard -C /Users/supitchak/Works/Workshop/cwn-id76/scratch/p09 hidden_eval
 test -s ../../scratch/upload-a.tar.gz
 test "$(find /Users/supitchak/Works/Workshop/cwn-id76/scratch/p09/hidden_eval -maxdepth 1 -type f -name '*.jpg' | wc -l | tr -d ' ')" = 36
 test -f /Users/supitchak/Works/Workshop/cwn-id76/scratch/p09/hidden_eval/manifest.csv
@@ -133,6 +133,48 @@ export ROBOFLOW_API_KEY
 
 `setup_remote.sh` ติดตั้ง `roboflow` และ `matplotlib` ให้แล้ว (ไม่ต้อง pip เพิ่ม). ป้อน `ROBOFLOW_API_KEY` ใน shell เท่านั้น. `prepare.py` ดาวน์โหลด BCCD ผ่าน Roboflow หาก `data.yaml` ยังไม่มี และตรวจจำนวน train 255 / val 73; ผล `split.json`, `data.yaml`, `DATA-CARD.md` ต้องอยู่ใน `~/hw/results/train/`. ตรวจว่า setup จบก่อนเริ่ม train. หากใช้เวลาแก้ error ที่แก้ไม่ได้ครบ 15 นาที ให้ถามผู้ใช้ตามมาตรการ 8.1b.
 
+### REMOTE · phase 2 · เปิด dashboard agent
+
+`setup_remote.sh` ติดตั้ง `fastapi` และ `uvicorn` ให้แล้ว (ไม่ต้อง `uv pip` เพิ่ม). agent ฟังเฉพาะ 127.0.0.1:9000 และ HOST เข้าถึงผ่าน SSH tunnel.
+
+```bash
+# REMOTE · phase 2 · เปิด agent หลัง setup เสร็จ (cwd ~/hw) แล้วตรวจ /meta
+cd ~/hw
+nohup /root/hw/.venv/bin/python -m uvicorn app.dashboard.agent:app --host 127.0.0.1 --port 9000 > ~/hw/logs/agent.log 2>&1 &
+sleep 3
+curl -s 127.0.0.1:9000/meta
+```
+
+### HOST · phase 2 · tunnel, vast_shot และ host_server
+
+เปิดหลัง agent ขึ้นแล้ว และก่อนเริ่ม capture. `vast_shot.py` ต้องมี Playwright storage state ของ Vast (ค่าเริ่มต้น `~/cwn-secrets/vast_state.json`) และบันทึก `~/vast-shots-a/vast.jpg`; `host_server.py` เสิร์ฟ `index.html` และ `/vast.jpg` ที่พอร์ต 9001 แล้วหน้าเว็บอ่านข้อมูล agent ผ่าน `http://127.0.0.1:19000`.
+
+```bash
+# HOST · phase 2 · Terminal 1: SSH tunnel ค้างไว้ (19000→agent 9000, 18080→NGINX 8080)
+ssh -i ~/.ssh/cwn76 -N -L 19000:127.0.0.1:9000 -L 18080:127.0.0.1:8080 -p "$PORT" "root@$IP" &
+```
+
+```bash
+# HOST · phase 2 · Terminal 2: ถ่ายภาพหน้า Vast Instances เป็นระยะ (ค้างไว้)
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
+python3 app/dashboard/vast_shot.py --state ~/cwn-secrets/vast_state.json --vast-dir ~/vast-shots-a --interval 60
+```
+
+```bash
+# HOST · phase 2 · Terminal 3: เปิด dashboard บนพอร์ต 9001 (ค้างไว้)
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
+python3 app/dashboard/host_server.py --vast-dir ~/vast-shots-a --port 9001
+```
+
+```bash
+# HOST · phase 2 · ตรวจ tunnel และ dashboard ก่อนเริ่ม capture
+curl -s http://127.0.0.1:19000/meta
+curl -sI http://127.0.0.1:9001/ | head -1
+open http://127.0.0.1:9001/
+```
+
+ต้องเห็นข้อมูลบนหน้า dashboard (GPU/meta ไม่ใช่ข้อความ error) ก่อนเริ่ม capture ใน phase 3.
+
 ### HOST · phase 2 · credit checkpoint
 
 ```bash
@@ -152,7 +194,7 @@ echo train > ~/hw/PHASE
 ```bash
 # HOST · phase 3 · Terminal สำหรับ dashboard capture บนเครื่องเรา; DASHBOARD_URL ต้องเป็น dashboard ที่เปิดอยู่บน host
 cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
-export DASHBOARD_URL=http://127.0.0.1:9001
+export DASHBOARD_URL=http://127.0.0.1:9001/
 python3 app/dashboard/capture.py --prefix train --url "$DASHBOARD_URL" --out-dir /Users/supitchak/Works/Workshop/cwn-id76/scratch/frames-a/train-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
 ```
 
@@ -269,10 +311,7 @@ cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
 python3 app/dashboard/capture.py --prefix serve --url "$DASHBOARD_URL" --out-dir /Users/supitchak/Works/Workshop/cwn-id76/scratch/frames-a/serve-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
 ```
 
-```bash
-# HOST · phase 5 · เปิด SSH tunnel ค้างไว้ใน terminal นี้
-ssh -i ~/.ssh/cwn76 -N -L 18080:127.0.0.1:8080 -L 19000:127.0.0.1:9000 -p "$PORT" "root@$IP"
-```
+SSH tunnel (18080 และ 19000) เปิดค้างไว้แล้วตั้งแต่ phase 2; ไม่ต้องเปิดซ้ำ.
 
 ตั้งค่า `.env` ของเว็บบน host โดย export key ที่มีอยู่ใน shell เท่านั้น จากนั้นเปิดเว็บ.
 
@@ -452,6 +491,16 @@ scp -i ~/.ssh/cwn76 -P "$PORT" -r "root@$IP:~/hw/results/train/weights" ../../sc
 ```
 
 ตรวจ SHA-256 ของไฟล์ที่ดึงกลับเทียบ heartbeat ล่าสุด; ตรวจ evidence-live มี heartbeat ช่วง teardown และ `final_push=ok`. ตรวจ credit สะสมและบันทึก `cost.md`.
+
+```bash
+# HOST · phase 8 · ปิดโปรเซสฝั่ง host: capture, vast_shot, host_server และ SSH tunnel
+pkill -f 'app/dashboard/capture.py' || true
+pkill -f 'app/dashboard/vast_shot.py' || true
+pkill -f 'app/dashboard/host_server.py' || true
+pkill -f 'ssh -i .*cwn76 -N -L 19000' || true
+sleep 1
+pgrep -fl 'dashboard/(capture|vast_shot|host_server)\.py|-N -L 19000' || echo "host processes stopped"
+```
 
 ### HOST · phase 8 · credit checkpoint
 
