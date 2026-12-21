@@ -21,7 +21,7 @@ def main():
  items=[]
  for f in sorted(a.images.iterdir()):
   if f.suffix.lower() not in ('.jpg','.jpeg','.png'): continue
-  body=b'--BOUND\r\nContent-Disposition: form-data; name="file"; filename="'+f.name.encode()+b'"\r\nContent-Type: application/octet-stream\r\n\r\n'+f.read_bytes()+b'\r\n--BOUND--\r\n'; items.append((f.name,body))
+  body=b'--BOUND\r\nContent-Disposition: form-data; name="file"; filename="'+f.name.encode()+b'"\r\nContent-Type: application/octet-stream\r\n\r\n'+f.read_bytes()+b'\r\n--BOUND--\r\n'; items.append((f.stem,body))  # id = manifest id (no extension); ORDER hashes NONCE:id
  items=ordered(items)
  records=[]
  failures=0

@@ -126,13 +126,12 @@ test -d ~/hw/hidden_eval && test -f ~/hw/hidden_eval/manifest.csv
 test "$(find ~/hw/hidden_eval -maxdepth 1 -type f -name '*.jpg' | wc -l | tr -d ' ')" = 36
 cd ~/hw
 bash app/ai/setup_remote.sh
-/root/hw/.venv/bin/uv pip install --python /root/hw/.venv/bin/python roboflow
 export RESULTS_DIR=/root/hw/results/train DATA_DIR=/root/hw/app/ai/train/dataset
 export ROBOFLOW_API_KEY
 /root/hw/.venv/bin/python /root/hw/app/ai/train/prepare.py
 ```
 
-ป้อน `ROBOFLOW_API_KEY` ใน shell เท่านั้น. `prepare.py` ดาวน์โหลด BCCD ผ่าน Roboflow หาก `data.yaml` ยังไม่มี และตรวจจำนวน train 255 / val 73; ผล `split.json`, `data.yaml`, `DATA-CARD.md` ต้องอยู่ใน `~/hw/results/train/`. ตรวจว่า setup จบก่อนเริ่ม train. หากใช้เวลาแก้ error ที่แก้ไม่ได้ครบ 15 นาที ให้ถามผู้ใช้ตามมาตรการ 8.1b.
+`setup_remote.sh` ติดตั้ง `roboflow` และ `matplotlib` ให้แล้ว (ไม่ต้อง pip เพิ่ม). ป้อน `ROBOFLOW_API_KEY` ใน shell เท่านั้น. `prepare.py` ดาวน์โหลด BCCD ผ่าน Roboflow หาก `data.yaml` ยังไม่มี และตรวจจำนวน train 255 / val 73; ผล `split.json`, `data.yaml`, `DATA-CARD.md` ต้องอยู่ใน `~/hw/results/train/`. ตรวจว่า setup จบก่อนเริ่ม train. หากใช้เวลาแก้ error ที่แก้ไม่ได้ครบ 15 นาที ให้ถามผู้ใช้ตามมาตรการ 8.1b.
 
 ### HOST · phase 2 · credit checkpoint
 
@@ -154,9 +153,10 @@ echo train > ~/hw/PHASE
 # HOST · phase 3 · Terminal สำหรับ dashboard capture บนเครื่องเรา; DASHBOARD_URL ต้องเป็น dashboard ที่เปิดอยู่บน host
 cd /workspace/cwn76-a/hw
 export DASHBOARD_URL=http://127.0.0.1:9001
-export CAPTURE_DIR=/workspace/cwn76-a/hw/evidence/gif/train-frames
-python3 app/dashboard/capture.py
+python3 app/dashboard/capture.py --prefix train --url "$DASHBOARD_URL" --out-dir /workspace/cwn76-a/hw/evidence/gif/train-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
 ```
+
+`--prefix` รับ `train|eval|serve` และตั้งชื่อไฟล์เป็น `<prefix>_NNNN.jpg` (ตรงกับ `train_%04d.jpg` ที่ ffmpeg ใช้ใน phase 8); เลขเฟรมต่อจากเลขสูงสุดที่มีใน `--out-dir`. `--remote` ส่งแต่ละเฟรมขึ้น `~/evidence/evidence/live/timelapse/frames` (ค่าเริ่มต้นของ `--remote-dir`) ด้วย scp ใน thread แยก. ใช้ `--duration <วินาที>` ถ้าอยากให้หยุดเอง.
 
 รันบล็อกนี้ใน remote shell อีกหน้าต่าง แล้วกลับไปดู log และผลลัพธ์:
 
@@ -169,6 +169,16 @@ test -s ~/hw/results/train/weights/baseline.pt
 test -s ~/hw/results/train/train-log.csv
 test -s ~/hw/results/train/val-log.csv
 test -s ~/hw/results/train/train-config.json
+```
+
+หลัง train จบ (ยังอยู่ phase train) สร้างกราฟและ model card จาก log:
+
+```bash
+# REMOTE · phase 3 · สร้าง curves.png และ model-card.json
+export RESULTS_DIR=/root/hw/results/train
+/root/hw/.venv/bin/python /root/hw/app/ai/train/make_train_artifacts.py
+test -s ~/hw/results/train/curves.png
+test -s ~/hw/results/train/model-card.json
 ```
 
 รอให้ weights และ CSV เขียนเสร็จครบก่อนหยุด capture. ตรวจว่า `train-log.csv` ทุก `ts_utc` อยู่ในช่วง PHASE=train และก่อนเปลี่ยน PHASE เป็น eval; ตรวจ push ของ recorder ทุก 10 นาที (ช่องว่างไม่เกิน 15 นาที), ภาพไม่เกิน 150 KB และภาพขึ้น remote ภายใน 60 วินาที.
@@ -191,7 +201,7 @@ echo eval > ~/hw/PHASE
 เริ่ม eval capture หลัง phase เปลี่ยนเป็น eval. เปิด c3 ทั้ง 2 GPU ด้วย `cluster.sh`; สคริปต์เปิด 4 worker บน GPU 0 (8101–8104) และ 4 worker บน GPU 1 (8201–8204). ตั้ง key ใน remote shell และสร้าง NGINX auth include โดย root.
 
 ```bash
-# REMOTE · phase 4 · เปิด capture phase eval ใน HOST แยกต่างหากก่อนยิงคำขอ
+# REMOTE · phase 4 · (capture eval เปิดใน HOST ก่อน ดูบล็อกถัดไป) ตั้ง key และเปิด NGINX + cluster
 export AI_API_KEY
 printf 'if ($http_authorization != "Bearer %s") { return 401; }\n' "$AI_API_KEY" > /etc/nginx/hw_key.conf
 chmod 600 /etc/nginx/hw_key.conf
@@ -201,6 +211,14 @@ nginx
 cd ~/hw/app/ai/serve
 MODEL=best bash ~/hw/app/ai/serve/cluster.sh
 ```
+
+```bash
+# HOST · phase 4 · Terminal capture สำหรับ phase eval; เปิดหลัง PHASE=eval ก่อนยิงคำขอ
+cd /workspace/cwn76-a/hw
+python3 app/dashboard/capture.py --prefix eval --url "$DASHBOARD_URL" --out-dir /workspace/cwn76-a/hw/evidence/gif/eval-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
+```
+
+NGINX เขียน error log ที่ `~/hw/results/serving/nginx_error.log` (ระดับ warn; กำหนดใน `nginx.conf`/`nginx_c1.conf`/`nginx_c2.conf`) คู่กับ `nginx_access.log`; โฟลเดอร์ถูกสร้างใน phase 2 แล้ว ต้องมีก่อนสั่ง `nginx`.
 
 รอ health/worker logs ยืนยันว่า worker ทั้ง 8 เริ่มและโหลดโมเดลเสร็จก่อน eval. Validation ใช้ชุด val ใน BCCD; trained validation เลือก threshold และบันทึกลง `train-config.json`. จากนั้น baseline validation ใช้ threshold ที่เลือกไว้นี้.
 
@@ -246,11 +264,17 @@ echo serve > ~/hw/PHASE
 ```
 
 ```bash
+# HOST · phase 5 · Terminal capture ช่วง serve (หยุดด้วย Ctrl-C ก่อนเปลี่ยน PHASE=teardown)
+cd /workspace/cwn76-a/hw
+python3 app/dashboard/capture.py --prefix serve --url "$DASHBOARD_URL" --out-dir /workspace/cwn76-a/hw/evidence/gif/serve-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
+```
+
+```bash
 # HOST · phase 5 · เปิด SSH tunnel ค้างไว้ใน terminal นี้
 ssh -i ~/.ssh/cwn76 -N -L 18080:127.0.0.1:8080 -L 19000:127.0.0.1:9000 -p "$PORT" "root@$IP"
 ```
 
-ตั้งค่า `.env` ของเว็บบน host โดย export key ที่มีอยู่ใน shell เท่านั้น จากนั้นเปิดเว็บ. ส่ง 10 รายการแรกของ ORDER เป็นชุดเดียว; ตรวจ `data-upstream` ว่าทั้ง GPU 0 และ 1 มีงาน. ถ้าทั้งสิบไปกลุ่มเดียว ส่งชุดเดิมซ้ำหนึ่งครั้งและบันทึกชุดที่มีทั้งสองกลุ่มพร้อมเหตุผลใน `results/deploy/E2E.md`.
+ตั้งค่า `.env` ของเว็บบน host โดย export key ที่มีอยู่ใน shell เท่านั้น จากนั้นเปิดเว็บ.
 
 ```bash
 # HOST · phase 5 · ตั้ง env เว็บและเปิด compose; AI_API_KEY ต้อง export จาก shell ก่อน
@@ -260,7 +284,41 @@ printf '\nAI_MODE=gpu\nAI_BASE_URL=http://host.docker.internal:18080\nAI_API_KEY
 docker compose up -d web
 ```
 
-อัด `evidence/gif/gpu-e2e.gif` ให้เห็น `build-stamp` และหน้า `/telemetry` แสดง upstream GPU ทั้ง 2 กลุ่ม up. ดึง 10 request_id, `x_upstream` และสถานะจาก DB ลง `results/deploy/E2E.md`; ยืนยันทั้ง 10 request_id อยู่ใน access log. อย่าลง token/key ใน E2E.md.
+ส่ง 10 รายการแรกของ ORDER เป็นชุดเดียวด้วย `web_batch.py` (เว็บที่ `http://127.0.0.1:3430` เป็นค่าเริ่มต้นของ `--base-url`). ORDER คือ manifest เรียงตาม sha256(`nonce:id`) (nonce `vul8gdtpa6yj` เป็นค่าเริ่มต้น); `--offset` เริ่มที่ 0 และ `--count` ต้องระบุ. สคริปต์ login เป็น `staff1`, ส่ง multipart ครั้งเดียว (ชุดละไม่เกิน 30) แล้วรอจน `/results` ขึ้นสถานะ OK/WARN/ALERT/INVALID/ERROR ครบ. รหัสผ่านอ่านจาก environment `WEB_PASSWORD` เท่านั้น (ห้ามใส่ในไฟล์).
+
+เริ่มอัด `gpu-e2e.gif` ก่อน (record_gif เปิดหน้า `/telemetry` ที่ต้อง login จึงต้องมี Playwright storage state ผ่าน `--state`; ไฟล์ต้องเป็น `.gif` และไม่เกิน 3 MB):
+
+```bash
+# HOST · phase 5 · Terminal A: อัด gpu-e2e.gif ระหว่างส่งชุด 10 รายการ
+cd /workspace/cwn76-a/hw
+export WEB_STATE=/path/to/storage-state.json
+python3 app/dashboard/record_gif.py --url http://127.0.0.1:3430/telemetry --seconds 45 --out evidence/gif/gpu-e2e.gif --width 960 --state "$WEB_STATE"
+```
+
+```bash
+# HOST · phase 5 · Terminal B: ส่ง 10 รายการแรกเป็นชุดเดียว แล้วสร้าง E2E.md จาก /results
+cd /workspace/cwn76-a/hw
+export WEB_PASSWORD
+HIDDEN=/Users/supitchak/Works/Workshop/cwn-id76/scratch/p09/hidden_eval
+python3 app/ai/loadgen/web_batch.py --images "$HIDDEN" --manifest "$HIDDEN/manifest.csv" --count 10 --offset 0
+python3 app/ai/loadgen/e2e_report.py --out results/deploy/E2E.md
+cat results/deploy/E2E.md
+```
+
+`e2e_report.py` login เป็น `reviewer1` (ใช้ `WEB_PASSWORD` เดียวกัน) แล้วอ่านแถว `data-testid="result-row"` จาก `/results` เขียนตาราง `item | request_id | x_upstream | attempts | status` ลง `--out` (ค่าเริ่มต้น `results/deploy/E2E.md`). ถ้าหน้า results ขาด field หรือมีแถวไม่มี request_id/upstream มันจะหยุดด้วยข้อความ `CONFLICT:`; ให้รายงานและห้ามเดา. อย่าลง token/key ใน E2E.md.
+
+ตรวจว่า 10 แถวมีทั้งสองกลุ่ม GPU (พอร์ต 81xx = GPU 0, 82xx = GPU 1) และทั้ง 10 request_id อยู่ใน access log:
+
+```bash
+# HOST · phase 5 · ตรวจกลุ่ม upstream และ request_id ใน access log บน remote
+grep -c ':81[0-9][0-9]' results/deploy/E2E.md
+grep -c ':82[0-9][0-9]' results/deploy/E2E.md
+for id in $(awk -F'|' 'NR>2 {gsub(/ /,"",$3); print $3}' results/deploy/E2E.md); do
+  ssh -i ~/.ssh/cwn76 -p "$PORT" "root@$IP" "grep -q '^$id|' ~/hw/results/serving/nginx_access.log" || echo "missing $id"
+done
+```
+
+ถ้าทั้ง 10 ไปกลุ่มเดียว (หนึ่งในสองตัวนับเป็น 0) ให้รัน `web_batch.py ... --count 10 --offset 0` ซ้ำหนึ่งครั้ง, สร้าง E2E.md ใหม่ และบันทึกชุดที่มีทั้งสองกลุ่มพร้อมเหตุผลใน `results/deploy/E2E.md`. อัด `gpu-e2e.gif` ให้เห็น `build-stamp` และหน้า `/telemetry` แสดง upstream GPU ทั้ง 2 กลุ่ม up.
 
 ### HOST · phase 5 · credit checkpoint
 
@@ -282,19 +340,33 @@ echo load > ~/hw/PHASE
 # REMOTE · phase 6 · รันแต่ละ config ตามลำดับ; รอแต่ละ loadgen จบก่อน reload ถัดไป
 cp ~/hw/app/ai/serve/nginx_c1.conf /etc/nginx/nginx.conf
 nginx -t && nginx -s reload
-/root/hw/.venv/bin/python ~/hw/app/ai/loadgen/loadgen.py --config c1 --images ~/hw/app/ai/train/dataset/valid/images --key "$AI_API_KEY" --output ~/hw/results/serving/c1.jsonl
+/root/hw/.venv/bin/python ~/hw/app/ai/loadgen/loadgen.py --config c1 --images ~/hw/hidden_eval --key "$AI_API_KEY" --output ~/hw/results/serving/c1.jsonl
 cp ~/hw/app/ai/serve/nginx_c2.conf /etc/nginx/nginx.conf
 nginx -t && nginx -s reload
-/root/hw/.venv/bin/python ~/hw/app/ai/loadgen/loadgen.py --config c2 --images ~/hw/app/ai/train/dataset/valid/images --key "$AI_API_KEY" --output ~/hw/results/serving/c2.jsonl
+/root/hw/.venv/bin/python ~/hw/app/ai/loadgen/loadgen.py --config c2 --images ~/hw/hidden_eval --key "$AI_API_KEY" --output ~/hw/results/serving/c2.jsonl
 cp ~/hw/app/ai/serve/nginx.conf /etc/nginx/nginx.conf
 nginx -t && nginx -s reload
-/root/hw/.venv/bin/python ~/hw/app/ai/loadgen/loadgen.py --config c3 --images ~/hw/app/ai/train/dataset/valid/images --key "$AI_API_KEY" --output ~/hw/results/serving/c3.jsonl
+/root/hw/.venv/bin/python ~/hw/app/ai/loadgen/loadgen.py --config c3 --images ~/hw/hidden_eval --key "$AI_API_KEY" --output ~/hw/results/serving/c3.jsonl
 /root/hw/.venv/bin/python ~/hw/app/ai/loadgen/summarize.py ~/hw/results/serving/c1.jsonl --output ~/hw/results/serving/c1-summary.json
 /root/hw/.venv/bin/python ~/hw/app/ai/loadgen/summarize.py ~/hw/results/serving/c2.jsonl --output ~/hw/results/serving/c2-summary.json
 /root/hw/.venv/bin/python ~/hw/app/ai/loadgen/summarize.py ~/hw/results/serving/c3.jsonl --output ~/hw/results/serving/summary.json
 ```
 
-ระหว่าง c1/c2 ตรวจ `nvidia-smi` ว่า GPU 1 ใช้ memory ≥ 500 MB; ตอน c3 ตรวจทั้งสอง GPU memory ≥ 500 MB และ util > 0. อัด `gpu-load.gif` ระหว่าง c3 และส่งชุด 30 รายการต่อเนื่องผ่านเว็บให้ `/telemetry` counters ขยับ. จด c1/c2/c3 capacity จาก `summary.json`.
+ระหว่าง c1/c2 ตรวจ `nvidia-smi` ว่า GPU 1 ใช้ memory ≥ 500 MB; ตอน c3 ตรวจทั้งสอง GPU memory ≥ 500 MB และ util > 0. จด c1/c2/c3 capacity จาก `summary.json`. ระหว่าง c3 (สั่ง loadgen c3 บน remote แล้วทำสองขั้นนี้ทันที) อัด `gpu-load.gif` และส่งชุด 30 รายการต่อเนื่องผ่านเว็บให้ `/telemetry` counters ขยับ:
+
+```bash
+# HOST · phase 6 · Terminal A: อัด gpu-load.gif ระหว่าง c3
+cd /workspace/cwn76-a/hw
+python3 app/dashboard/record_gif.py --url http://127.0.0.1:3430/telemetry --seconds 60 --out evidence/gif/gpu-load.gif --width 960 --state "$WEB_STATE"
+```
+
+```bash
+# HOST · phase 6 · Terminal B: ส่ง 30 รายการแรกของ ORDER ต่อเนื่อง (web_batch ส่งเป็นชุดเดียว ชุดละ 30)
+cd /workspace/cwn76-a/hw
+export WEB_PASSWORD
+HIDDEN=/Users/supitchak/Works/Workshop/cwn-id76/scratch/p09/hidden_eval
+python3 app/ai/loadgen/web_batch.py --images "$HIDDEN" --manifest "$HIDDEN/manifest.csv" --count 30 --offset 0
+```
 
 ### HOST · phase 6 · credit checkpoint
 
@@ -308,14 +380,28 @@ nginx -t && nginx -s reload
 คำนวณ `N_f = max(1, floor(capacity_c3 × 0.5))` จาก capacity c3 ใน `summary.json` แล้วใช้ค่านั้นเป็น `--n-users`. `run_failover.py` จะรัน 90 วินาทีและ kill ทุก compute PID ที่ nvidia-smi จัดให้ GPU 1 ด้วย SIGKILL ที่วินาที 30. ต้องให้มันทำงานต่อจนวินาที 90; อย่าเปิด GPU 1 กลับก่อนจบ.
 
 ```bash
-# REMOTE · phase 7 · failover ใช้ BCCD validation images ไม่ใช่ hidden_eval
+# REMOTE · phase 7 · failover ใช้ชุดลับ (ORDER ตามโจทย์)
 echo failover > ~/hw/PHASE
 export AI_API_KEY
-/root/hw/.venv/bin/python ~/hw/app/ai/loadgen/run_failover.py --n-users "$N_F" --images ~/hw/app/ai/train/dataset/valid/images --key "$AI_API_KEY" --url http://127.0.0.1:8080/v1/detect --output ~/hw/results/serving/failover_timeline.json --raw-output ~/hw/results/serving/failover_raw.jsonl
+/root/hw/.venv/bin/python ~/hw/app/ai/loadgen/run_failover.py --n-users "$N_F" --images ~/hw/hidden_eval --key "$AI_API_KEY" --url http://127.0.0.1:8080/v1/detect --output ~/hw/results/serving/failover_timeline.json --raw-output ~/hw/results/serving/failover_raw.jsonl
 nvidia-smi --query-gpu=index,memory.used --format=csv
 ```
 
-ตั้ง `N_F` ใน shell จากผลคำนวณก่อนรัน. บันทึก `stop_utc` จาก timeline; ยืนยัน memory.used ของ GPU 1 ลดลงภายใน 15 วินาทีหลังหยุด. ตรวจ NGINX error log มี connect fail ของกลุ่ม 1 ภายใน 10 วินาที และ error ช่วงวินาที 40–90 เท่ากับ 0. อัด `gpu-failover.gif` ครอบคลุมวินาที 25–45 และเห็นกลุ่ม 1 down. หาก PID บางตัวไม่ถูกเก็บโดย run_failover ให้ใช้คำสั่งด้านล่างภายในหน้าต่างเวลาเดียวกัน โดยเลือกเฉพาะ UUID ของ GPU index 1:
+ตั้ง `N_F` ใน shell จากผลคำนวณก่อนรัน. บันทึก `stop_utc` จาก timeline; ยืนยัน memory.used ของ GPU 1 ลดลงภายใน 15 วินาทีหลังหยุด. ตรวจ NGINX error log มี connect fail ของกลุ่ม 1 ภายใน 10 วินาที และ error ช่วงวินาที 40–90 เท่ากับ 0. อัด `gpu-failover.gif` ครอบคลุมวินาที 25–45 และเห็นกลุ่ม 1 down (ดูบล็อกอัดด้านล่าง). `run_failover.py` ไม่ตรวจ memory และ error rate ให้ จึงเป็นขั้นตรวจมือ (ดูบล็อกตรวจมือด้านล่าง). หาก PID บางตัวไม่ถูกเก็บโดย run_failover ให้ใช้คำสั่งด้านล่างภายในหน้าต่างเวลาเดียวกัน โดยเลือกเฉพาะ UUID ของ GPU index 1:
+
+```bash
+# HOST · phase 7 · อัด gpu-failover.gif: เริ่มสั่งเมื่อ run_failover ผ่านไปราว 22 วินาที (หน้าโหลดกินเวลาไม่กี่วินาที) ให้ครอบคลุมวินาที 25–45
+cd /workspace/cwn76-a/hw
+python3 app/dashboard/record_gif.py --url http://127.0.0.1:3430/telemetry --seconds 25 --out evidence/gif/gpu-failover.gif --width 960 --state "$WEB_STATE"
+```
+
+```bash
+# REMOTE · phase 7 · ขั้นตรวจมือหลัง failover (run_failover ไม่ตรวจ memory): memory.used ของ GPU 1 ต้องลดลงภายใน 15 วินาทีหลัง stop_utc
+nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv
+# connect fail ของกลุ่ม 1 ต้องอยู่ภายใน 10 วินาทีหลัง stop_utc และต้องไม่มี error ช่วงวินาที 40–90 (เทียบเวลาใน log กับ timeline)
+grep -E 'connect\(\)|upstream' ~/hw/results/serving/nginx_error.log | grep -E ':82[0-9][0-9]'
+wc -l ~/hw/results/serving/nginx_error.log
+```
 
 ```bash
 # REMOTE · phase 7 · คำสั่งฉุกเฉินสำหรับ PID ที่ nvidia-smi แสดงบน GPU 1 เท่านั้น
@@ -395,12 +481,10 @@ git pull -q
 "$VASTAI" show user --raw
 ```
 
-## ขัดแย้งกับสคริปต์ใน repository ที่ต้องจัดการก่อนรัน phase ที่เกี่ยวข้อง
+## ขัดแย้งกับสคริปต์ใน repository ที่ยังไม่ปิด (จัดการก่อนรัน phase ที่เกี่ยวข้อง)
 
-- `setup_remote.sh` ไม่ดาวน์โหลด dataset/model และไม่ติดตั้ง `roboflow`; คำสั่ง `uv pip install roboflow` ด้านบนเป็นการเติม dependency ที่ `prepare.py` ต้องใช้. P5 8.1b กำหนดให้ setup script ไฟล์เดียวติดตั้งทุกอย่างและดาวน์โหลด dataset/model แต่ห้ามแก้สคริปต์ AI ตามงานนี้.
+- `setup_remote.sh` ไม่ดาวน์โหลด dataset/model; `prepare.py` ดาวน์โหลด BCCD ผ่าน Roboflow ใน phase 2 แทน (ต้องมี `ROBOFLOW_API_KEY`). P5 8.1b กำหนดให้ setup script ไฟล์เดียวทำครบ แต่ห้ามแก้สคริปต์ AI ตามงานนี้.
 - `nginx_c1.conf` และ `nginx_c2.conf` เป็นไฟล์ identical (SHA-256 เดียวกัน) และทั้งคู่ส่งเฉพาะ 8101; จึงไม่มีความแตกต่าง c1/c2 ตามสเปกให้วัด แม้ยัง reload ได้.
 - `run_eval.py` ใช้ concurrency 4 คงที่และไม่มี flag สำหรับ concurrency; ตรงกับ hidden eval ที่ต้อง 4 แต่ validation ที่สเปกให้เพิ่ม concurrency เพื่อประหยัดเวลาไม่สามารถตั้งได้.
-- `train.py` ไม่มี CLI flags และเขียน `train-config.json`, logs และ weights ตามพาธใน environment/ค่าคงที่ที่ตรวจพบ; ไม่มีขั้นสร้าง `curves.png` หรือ `model-card.json` ในโค้ดจริง.
-- `capture.py` ไม่มี `--prefix`; รับค่าผ่าน `CAPTURE_DIR` และ capture หน้า dashboard ไม่ได้สร้าง GIF โดยตรง. สคริปต์/ขั้นตอนส่ง 30 รายการแรกของ ORDER และดึง DB ทำ E2E.md หรืออัด GIF ไม่ปรากฏใน `hw/tools`/dashboard ที่ตรวจ.
-- `run_failover.py` หยุด GPU 1 เองที่วินาที 30 แต่ไม่ตรวจ memory ลดลงใน 15 วินาทีหรือ error rate หลังวินาที 40; ต้องตรวจหลักฐานดังกล่าวจาก output/log.
+- `run_failover.py` หยุด GPU 1 เองที่วินาที 30 แต่ไม่ตรวจ memory ลดลงใน 15 วินาทีหรือ error rate หลังวินาที 40; ต้องตรวจมือด้วย `nvidia-smi` และ `nginx_error.log` ใน phase 7 (failover).
 - ไม่มี Playwright backcheck script/storage state ใน `hw/tools` หรือ dashboard ที่ตรวจพบ; ขั้นตอน backcheck ต้องใช้ผู้ควบคุมกับ storage state บน HOST.
