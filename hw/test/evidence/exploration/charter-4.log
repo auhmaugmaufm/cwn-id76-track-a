@@ -1,0 +1,10 @@
+{"step":"reviewer-results","input":{},"observed":[]}
+{"step":"G8-no-result-to-override","input":{},"observed":"override-open unavailable"}
+{"step":"G9-G11-report","input":{},"observed":[{"unit":"U1","rate":"100.0","alert":"none","total":"35","ok":"35","warn":"0","invalid":"0","error":"0"},{"unit":"U2","rate":"NA","alert":"none","total":"0","ok":"0","warn":"0","invalid":"0","error":"0"}]}
+{"step":"G11-csv","input":{},"observed":{"suggestedFilename":"report-2026-12-21.csv"}}
+{"step":"G12-reviewer-telemetry","input":{},"observed":{"url":"http://127.0.0.1:3430/login","title":"BloodCount"}}
+{"step":"G12-staff1-results","input":{},"observed":{"status":200,"url":"http://127.0.0.1:3430/login","rows":0,"overrideButtons":0}}
+{"step":"G12-staff1-telemetry","input":{},"observed":{"status":200,"url":"http://127.0.0.1:3430/login","pending":null}}
+{"step":"G12-staff-submit-access","input":{},"observed":{"url":"http://127.0.0.1:3430/submit","submitControl":1}}
+{"step":"G12-admin1-results","input":{},"observed":{"status":200,"url":"http://127.0.0.1:3430/login","rows":0,"overrideButtons":0}}
+{"step":"G12-admin1-telemetry","input":{},"observed":{"status":200,"url":"http://127.0.0.1:3430/telemetry","pending":"0"}}
