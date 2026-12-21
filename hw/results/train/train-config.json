@@ -1,0 +1,13 @@
+{
+  "tag": "hw-76a-vul8gd",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 2225652931,
+  "epochs": 50,
+  "batch_size": 16,
+  "learning_rate": 0.01,
+  "image_size": 640,
+  "gpus": 1,
+  "conf_threshold": 0.2,
+  "selected_checkpoint": "weights/best.pt"
+}

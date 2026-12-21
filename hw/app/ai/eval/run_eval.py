@@ -113,6 +113,8 @@ def main():
                 counts[CLASSES[cls]] += 1
             row["truth"] = counts
         config_path = args.output.parent / "train-config.json"
+        if not config_path.exists():  # results/quality/<file> -> results/train/train-config.json
+            config_path = args.output.parent.parent / "train" / "train-config.json"
         config = json.loads(config_path.read_text()) if config_path.exists() else {}
         threshold = select_threshold(rows) if args.model == "trained" else (config.get("conf_threshold") or args.threshold)
         for row in rows:

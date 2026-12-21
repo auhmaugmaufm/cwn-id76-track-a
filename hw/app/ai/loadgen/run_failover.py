@@ -10,7 +10,7 @@ def main():
  from pathlib import Path
  items=[]
  for f in Path(a.images).iterdir():
-  if f.suffix.lower() in ('.jpg','.jpeg','.png'):
+  if not f.name.startswith('.') and f.suffix.lower() in ('.jpg','.jpeg','.png'):
    body=b'--BOUND\r\nContent-Disposition: form-data; name="file"; filename="'+f.name.encode()+b'"\r\nContent-Type: application/octet-stream\r\n\r\n'+f.read_bytes()+b'\r\n--BOUND--\r\n'; items.append((f.stem,body))  # id = manifest id (no extension); ORDER hashes NONCE:id
  items=ordered(items); records=[]; t0=time.monotonic(); level_start=time.time(); entry={'tag':'hw-76a-vul8gd','t0_utc':utc(),'stop_utc':None,'restart_utc':None,'stopped_upstreams':['127.0.0.1:8201','127.0.0.1:8202','127.0.0.1:8203','127.0.0.1:8204'],'n_users':a.n_users}
  pool=concurrent.futures.ThreadPoolExecutor(max_workers=a.n_users)

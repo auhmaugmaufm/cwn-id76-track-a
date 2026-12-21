@@ -105,7 +105,9 @@ async def run(args):
                 if args.duration is not None and time.monotonic() - started >= args.duration:
                     break
                 try:
-                    await page.goto(args.url, wait_until="networkidle", timeout=10000)
+                    # the dashboard polls its agent forever, so "networkidle" never fires; wait for DOM then let the fetches render
+                    await page.goto(args.url, wait_until="domcontentloaded", timeout=15000)
+                    await page.wait_for_timeout(2000)
                     dest = args.out_dir / f"{args.prefix}_{number:04d}.jpg"
                     await scrub_and_capture(page, dest)
                     if dest.stat().st_size <= 150_000 and args.remote:

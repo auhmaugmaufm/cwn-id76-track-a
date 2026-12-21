@@ -20,7 +20,7 @@ def main():
  p=argparse.ArgumentParser(); p.add_argument('--config',choices=['c1','c2','c3','failover'],required=True); p.add_argument('--images',type=Path,required=True); p.add_argument('--key',default=os.getenv('AI_API_KEY','')); p.add_argument('--url',default='http://127.0.0.1:8080/v1/detect'); p.add_argument('--output',default='loadgen_raw.jsonl'); p.add_argument('--warmup',type=int,default=10); p.add_argument('--duration',type=int,default=60); a=p.parse_args()
  items=[]
  for f in sorted(a.images.iterdir()):
-  if f.suffix.lower() not in ('.jpg','.jpeg','.png'): continue
+  if f.name.startswith('.') or f.suffix.lower() not in ('.jpg','.jpeg','.png'): continue  # skip macOS ._ AppleDouble files
   body=b'--BOUND\r\nContent-Disposition: form-data; name="file"; filename="'+f.name.encode()+b'"\r\nContent-Type: application/octet-stream\r\n\r\n'+f.read_bytes()+b'\r\n--BOUND--\r\n'; items.append((f.stem,body))  # id = manifest id (no extension); ORDER hashes NONCE:id
  items=ordered(items)
  records=[]

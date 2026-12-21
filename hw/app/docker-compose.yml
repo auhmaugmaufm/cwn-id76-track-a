@@ -10,6 +10,8 @@ services:
       BUG_MODE: ${BUG_MODE:-0}
       MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
       STUDENT_TAG: ${STUDENT_TAG:-hw-76a-vul8gd}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      COMMIT_SHORT: ${COMMIT_SHORT:-unknown}
       AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
       AI_API_KEY: ${AI_API_KEY:-mock-key}
       DATABASE_URL: ${DATABASE_URL:-postgresql://bloodcount:bloodcount@db:5432/bloodcount}

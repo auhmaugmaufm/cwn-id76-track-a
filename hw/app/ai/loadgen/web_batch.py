@@ -35,7 +35,7 @@ class WebBatch:
     def __init__(self, base_url, password, opener=None, sleep=time.sleep):
         self.base_url = base_url.rstrip("/")
         self.password = password
-        self.opener = opener or urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.opener = opener or urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar(policy=http.cookiejar.DefaultCookiePolicy(secure_protocols=("https", "http")))))  # the app's session cookie is Secure but we talk plain http to 127.0.0.1
         self.sleep = sleep
 
     def request(self, path, data=None, headers=None, method=None):
@@ -85,6 +85,8 @@ def main(argv=None):
     for row in rows:
         item_id = row["id"]
         source = args.images / item_id
+        if not source.is_file():  # hidden-set manifest ids carry no extension; the files are <id>.jpg
+            source = args.images / f"{item_id}.jpg"
         if not source.is_file():
             raise FileNotFoundError(source)
         files.append((item_id, source))

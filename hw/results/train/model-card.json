@@ -1,0 +1,28 @@
+{
+  "tag": "hw-76a-vul8gd",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 116.946,
+  "best_epoch": 31,
+  "files": [
+    {
+      "name": "weights/best.pt",
+      "sha256": "eddfc02eb00a46051e3903a9e42832073a5e4bb45ab45450775050c24ca1b7cf",
+      "bytes": 19165658
+    },
+    {
+      "name": "weights/baseline.pt",
+      "sha256": "7820cc36e69c59e2feb1ea8aedca4e69c785cb35d859da908988c4ff8bf7a770",
+      "bytes": 94846115
+    },
+    {
+      "name": "train-config.json",
+      "sha256": "04a3bef6b818daa8ce2c9ba0e9a4693fd8a4e43ffafcba846dbb51f620891c8f",
+      "bytes": 270
+    },
+    {
+      "name": "split.json",
+      "sha256": "17c0b526b86f5581817fcab5218ebed0582ca56a540fef02da025cf968ab3fb2",
+      "bytes": 56451
+    }
+  ]
+}

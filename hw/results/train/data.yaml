@@ -1,0 +1,8 @@
+path: /root/hw/app/ai/train/dataset
+train: train/images
+val: valid/images
+nc: 3
+names:
+- Platelets
+- RBC
+- WBC

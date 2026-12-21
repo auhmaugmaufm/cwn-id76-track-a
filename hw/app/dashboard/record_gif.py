@@ -13,6 +13,7 @@ def build_parser():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--width", type=int, default=960)
     parser.add_argument("--state", type=Path)
+    parser.add_argument("--reload", type=float, default=0, help="reload the page every N seconds (for server-rendered pages that do not poll)")
     args = parser.parse_args()
     if args.seconds <= 0 or args.width <= 0:
         parser.error("--seconds and --width must be greater than zero")
@@ -25,13 +26,19 @@ async def record(args, video_path: Path):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
-        context_args = {"record_video_dir": str(video_path.parent), "record_video_size": {"width": args.width, "height": 720}}
+        context_args = {"record_video_dir": str(video_path), "record_video_size": {"width": args.width, "height": 720}, "viewport": {"width": args.width, "height": 720}}
         if args.state:
             context_args["storage_state"] = str(args.state)
         context = await browser.new_context(**context_args)
         page = await context.new_page()
-        await page.goto(args.url, wait_until="networkidle")
-        await asyncio.sleep(args.seconds)
+        await page.goto(args.url, wait_until="domcontentloaded")  # the pages poll forever, "networkidle" would never fire
+        if args.reload > 0:
+            end = asyncio.get_event_loop().time() + args.seconds
+            while asyncio.get_event_loop().time() < end:
+                await asyncio.sleep(min(args.reload, max(0.1, end - asyncio.get_event_loop().time())))
+                await page.reload(wait_until="domcontentloaded")
+        else:
+            await asyncio.sleep(args.seconds)
         await context.close()
         await browser.close()
 
