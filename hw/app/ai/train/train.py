@@ -27,8 +27,8 @@ def scalar(value):
 
 
 def main():
-    if EPOCHS < 10:
-        raise ValueError("EPOCHS must be at least 10")
+    if EPOCHS < 10 and os.environ.get("ALLOW_SHORT_REHEARSAL") != "1":
+        raise ValueError("EPOCHS must be at least 10 (set ALLOW_SHORT_REHEARSAL=1 only for a local dry run)")
     RESULTS.mkdir(parents=True, exist_ok=True)
     for filename, columns in (("train-log.csv", ["tag", "ts_utc", "step", "epoch", "train_loss", "lr", "gpu_mem_mb"]),
                               ("val-log.csv", ["tag", "ts_utc", "epoch", "step", "val_loss", "val_metric"])):
@@ -36,7 +36,10 @@ def main():
             csv.DictWriter(f, fieldnames=columns).writeheader()
     model = YOLO("yolo11s.pt")
 
+    state = {"step": 0}  # global optimizer-step counter (trainer.iter does not exist in current ultralytics)
+
     def on_batch_end(trainer):
+        state["step"] += 1
         losses = trainer.tloss
         values = list(losses.values()) if isinstance(losses, dict) else list(losses)
         train_loss = sum(scalar(v) for v in values)
@@ -52,16 +55,21 @@ def main():
                 mem = 0.0
         with (RESULTS / "train-log.csv").open("a", newline="") as f:
             csv.DictWriter(f, fieldnames=["tag", "ts_utc", "step", "epoch", "train_loss", "lr", "gpu_mem_mb"]).writerow(
-                {"tag": TAG, "ts_utc": utc(), "step": trainer.epoch * len(trainer.train_loader) + trainer.iter + 1, "epoch": trainer.epoch + 1, "train_loss": train_loss, "lr": lr, "gpu_mem_mb": mem})
+                {"tag": TAG, "ts_utc": utc(), "step": state["step"], "epoch": trainer.epoch + 1, "train_loss": train_loss, "lr": lr, "gpu_mem_mb": mem})
 
     def on_fit_epoch_end(trainer):
+        if trainer.epoch + 1 > trainer.epochs:  # final best.pt validation fires this callback once more; not a training epoch
+            return
         metrics = trainer.metrics or {}
-        vals = trainer.validator.loss if getattr(trainer, "validator", None) else None
-        val_loss = sum(scalar(v) for v in vals) if vals is not None else ""
+        parts = [metrics[k] for k in ("val/box_loss", "val/cls_loss", "val/dfl_loss") if k in metrics]
+        val_loss = sum(scalar(v) for v in parts) if parts else ""
         metric = metrics.get("metrics/mAP50(B)", "")
         with (RESULTS / "val-log.csv").open("a", newline="") as f:
             csv.DictWriter(f, fieldnames=["tag", "ts_utc", "epoch", "step", "val_loss", "val_metric"]).writerow(
-                {"tag": TAG, "ts_utc": utc(), "epoch": trainer.epoch + 1, "step": trainer.iter, "val_loss": val_loss, "val_metric": metric})
+                {"tag": TAG, "ts_utc": utc(), "epoch": trainer.epoch + 1, "step": state["step"], "val_loss": val_loss, "val_metric": metric})
+
+    def on_model_save(trainer):
+        # on_fit_epoch_end runs BEFORE last.pt is written, so copy the baseline here (after the epoch-3 save)
         if trainer.epoch + 1 == 3:
             dst = RESULTS / "weights" / "baseline.pt"
             dst.parent.mkdir(parents=True, exist_ok=True)
@@ -69,6 +77,7 @@ def main():
 
     model.add_callback("on_train_batch_end", on_batch_end)
     model.add_callback("on_fit_epoch_end", on_fit_epoch_end)
+    model.add_callback("on_model_save", on_model_save)
     model.train(data=str(RESULTS / "data.yaml"), epochs=EPOCHS, imgsz=IMGSZ, batch=BATCH, seed=SEED,
                 deterministic=True, lr0=LR, workers=8, project=str(RUNS), name="bccd-yolo11s", exist_ok=True)
     run_weights = RUNS / "bccd-yolo11s" / "weights"

@@ -43,11 +43,29 @@ def main():
     if len(split["train"]) != 255 or len(split["val"]) != 73:
         raise ValueError(f"expected train=255 and val=73, got {len(split['train'])} and {len(split['val'])}")
     (OUT_DIR / "split.json").write_text(json.dumps(split, indent=2) + "\n")
-    shutil.copy2(DATA_DIR / "data.yaml", OUT_DIR / "data.yaml")
+    # Roboflow's data.yaml uses paths relative to its own folder; rewrite them as absolute so training works
+    # from any results folder, and drop the test split (never used for training or selection).
+    src_cfg = yaml.safe_load((DATA_DIR / "data.yaml").read_text())
+    train_dir = next(c for c in ("train",) if (DATA_DIR / c / "images").is_dir())
+    val_dir = next(c for c in ("valid", "val") if (DATA_DIR / c / "images").is_dir())
+    cfg = {"path": str(DATA_DIR.resolve()), "train": f"{train_dir}/images", "val": f"{val_dir}/images",
+           "nc": src_cfg["nc"], "names": src_cfg["names"]}
+    (OUT_DIR / "data.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True))
+    names = list(cfg["names"].values()) if isinstance(cfg["names"], dict) else list(cfg["names"])
+    boxes = {}
+    for name, d in (("train", train_dir), ("val", val_dir)):
+        counts = {n: 0 for n in names}
+        for lf in (DATA_DIR / d / "labels").glob("*.txt"):
+            for line in lf.read_text().splitlines():
+                if line.strip():
+                    counts[names[int(line.split()[0])]] += 1
+        boxes[name] = counts
+    box_lines = "\n".join(f"- {n}: " + ", ".join(f"{c}={v}" for c, v in boxes[n].items()) for n in ("train", "val"))
     (OUT_DIR / "DATA-CARD.md").write_text(
         "# BCCD v2 data card\n\nPublic Roboflow dataset `roboflow-100/bccd-ouzjz`, version 2, YOLO format.\n"
         "Training split: 255 images. Validation split: 73 images. The test split (36 images) is excluded from all training, checkpoint selection, and threshold selection.\n"
-        "Image IDs and SHA-256 digests are recorded in `split.json`; the source `data.yaml` is copied alongside this card.\n"
+        "Boxes per class (count of labelled boxes):\n" + box_lines + "\n\n"
+        "Image IDs and SHA-256 digests are recorded in `split.json`; `data.yaml` in this folder lists only the train and val splits (absolute paths).\n"
         "License: CC BY 4.0. Download requires `ROBOFLOW_API_KEY` in the environment.\n")
 
 
