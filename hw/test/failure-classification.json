@@ -1,0 +1,18 @@
+{
+  "TC-LOGIN-1": {"category": "script", "note": "รอบ 1: อ่าน status จาก Response ที่ serialize ไม่ได้ (ได้ undefined) · แก้เป็นอ่าน status ใน page.evaluate"},
+  "TC-G8-1": {"category": "script", "note": "รอบ 1: ใช้บัญชี staff1 ทำ override ซึ่ง G12 ห้าม (ไม่มีปุ่ม) · แก้เป็น reviewer1"},
+  "TC-G8-2": {"category": "script", "note": "รอบ 1: เหมือน TC-G8-1"},
+  "TC-G8-3": {"category": "script", "note": "รอบ 1: เหมือน TC-G8-1"},
+  "TC-G9-1": {"category": "script", "note": "รอบ 1: เปิด /report ด้วย staff1 (ไม่มีสิทธิ์ ถูก redirect) · แก้เป็น reviewer1"},
+  "TC-G9-2": {"category": "script", "note": "รอบ 1: เหมือน G8-1 และตัวกรองแถวด้วย has: (ลูกหลาน) แทนแอตทริบิวต์ของแถวเอง · แก้ทั้งสองจุด"},
+  "TC-G9-3": {"category": "script", "note": "รอบ 1: เปิด /report ด้วย staff2 และตัวกรอง has: ผิด · แก้เป็น reviewer1 + locator แอตทริบิวต์ตรง"},
+  "TC-G9-4": {"category": "script", "note": "รอบ 1: รัน vitest ในโฟลเดอร์ที่ยังไม่ติดตั้ง dependency · เพิ่ม npm ci เมื่อไม่มี node_modules"},
+  "TC-G10-1": {"category": "script", "note": "รอบ 1: เหมือน TC-G9-4"},
+  "TC-G11-1": {"category": "script", "note": "รอบ 1: ส่งออก CSV ด้วย staff1 (ไม่มีสิทธิ์) · แก้เป็น reviewer1"},
+  "TC-G12-3": {"category": "script", "note": "รอบ 1: ตรวจสถานะของ response หลังตาม redirect (ได้ 200 ของหน้า login) · แก้เป็นตรวจ 403 หรือ URL สุดท้าย = /login"},
+  "TC-RES-1": {"category": "script", "note": "รอบ 1: ใส่ 300 รายการเข้าคิวพร้อมกันขณะหยุด dispatcher ซึ่งชน G6 (P+n ≤ 200) · แก้เป็นส่งทีละ 30 และรอจนเสร็จ ตรงกับข้อความแผน 'ส่งสะสม'"},
+  "TC-RPT-1": {"category": "script", "note": "รอบ 1: เปิด /report ด้วย staff1 · แก้เป็น reviewer1"},
+  "TC-TEL-1": {"category": "script", "note": "รอบ 1: หยุด dispatcher ก่อนตรวจ upstream-row ทั้งที่แผนสั่งให้ส่ง 30 รายการให้เสร็จก่อน · แก้ตามแผน"},
+  "TC-LB-2": {"category": "script", "note": "รอบ 1: เทียบ data-upstream กับชื่อ service ทั้งที่เว็บเก็บ IP:8000 ตามที่ NGINX ส่ง และรายการมีทอดลองซ้ำ · แก้เป็นเทียบ IP สุดท้ายกับ mock-ai-0"},
+  "TC-AI-2": {"category": "script", "note": "รอบ 1: บังคับตั้งตัวแปรสำหรับรันบน GPU ในโหมดจำลอง · แก้เป็นตรวจว่าผลจากเครื่องเช่าจริง (summary c1 c2 c3 และ predictions) มีครบ"}
+}

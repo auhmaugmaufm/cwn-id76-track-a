@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
 RESULTS = HERE / 'test-results' / 'tc-results.json'
-OUT = HERE / 'evidence' / 'gif'
+OUT = HERE.parent / 'evidence' / 'gif'  # hw/evidence/gif/TC-*.gif
 
 
 def walk(suites):
@@ -33,8 +33,8 @@ def main():
         target = OUT / f'{tc}.gif'
         # Use a capped input duration, then palette generation for small readable GIFs.
         made = False
-        for fps, colors in ((10, 128), (8, 96), (6, 64), (4, 48)):
-            filt = f'fps={fps},scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors={colors}[p];[b][p]paletteuse'
+        for fps, colors, width in ((10, 128, 960), (8, 96, 960), (6, 64, 960), (4, 48, 960), (4, 32, 720), (3, 32, 640), (2, 24, 640)):
+            filt = f'fps={fps},scale={width}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors={colors}[p];[b][p]paletteuse'
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-t', '20', '-i', str(video), '-vf', filt, '-loop', '0', str(target)], check=True)
             if target.stat().st_size <= 3 * 1024 * 1024:
                 made = True
@@ -42,7 +42,7 @@ def main():
         if not made:
             target.unlink(missing_ok=True)
             raise RuntimeError(f'{tc}: GIF exceeds 3 MB after reducing fps/colors')
-        print(f'{tc}: {target.relative_to(HERE)} ({target.stat().st_size} bytes)')
+        print(f'{tc}: {target.relative_to(HERE.parent)} ({target.stat().st_size} bytes)')
 
 
 if __name__ == '__main__':
