@@ -15,7 +15,10 @@ describe('G1, G2, G3 upload validation', () => {
   });
   it('accepts urgent 4 and 5, rejects 6', () => {
     expect(validateUploadBatch(files(4), true)).toBeNull(); expect(validateUploadBatch(files(MAX_URGENT_FILES), true)).toBeNull();
-    expect(validateUploadBatch(files(6), true)).toContain('ไม่เกิน 5');
+    // BUG_MODE=1 deliberately moves this boundary to 6 (see lib/rules.ts); 7 is rejected in both modes
+    if (process.env.BUG_MODE?.trim() === '1') expect(validateUploadBatch(files(6), true)).toBeNull();
+    else expect(validateUploadBatch(files(6), true)).toContain('ไม่เกิน 5');
+    expect(validateUploadBatch(files(7), true)).toContain('ไม่เกิน 5');
   });
 });
 describe('G6 normal queue cap and Retry-After', () => {
