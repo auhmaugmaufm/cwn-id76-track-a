@@ -124,18 +124,18 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1329,
+                  "duration": 1518,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:39.583Z",
+                  "startTime": "2026-12-21T11:54:37.380Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R1-1-R1-wbc-1-chromium/attachments/video-d44357f6b2fc31e74fce2024086e7cb471557584.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R1-1-R1-wbc-1-chromium/attachments/video-3ea5b4fa97b445f0329af466ed179b3e8f998655.webm"
                     }
                   ]
                 }
@@ -164,18 +164,18 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 670,
+                  "duration": 1245,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:41.001Z",
+                  "startTime": "2026-12-21T11:54:39.182Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R1-2-R1-wbc-2-chromium/attachments/video-6146c5105b71e56667158599b358b3ba2fd42498.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R1-2-R1-wbc-2-chromium/attachments/video-17286113b40e01947fb8855d62cc7f0ead769dcb.webm"
                     }
                   ]
                 }
@@ -204,7 +204,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 658,
+                  "duration": 1230,
                   "error": {
                     "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m",
                     "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n    at sendAndExpect (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts:37:271)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts:72:88",
@@ -228,13 +228,13 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:41.672Z",
+                  "startTime": "2026-12-21T11:54:40.428Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R1-3-R1-wbc-3-chromium/attachments/video-9371e298d93b5a19bfc60cbd288782590c37ee66.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R1-3-R1-wbc-3-chromium/attachments/video-60e3a25a89e20ae78cf0580dbd944ad2a100dec5.webm"
                     },
                     {
                       "name": "error-context",
@@ -278,18 +278,18 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1261,
+                  "duration": 1293,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:42.527Z",
+                  "startTime": "2026-12-21T11:54:41.855Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R1-4-R1-wbc-4-chromium/attachments/video-6dfaec9965df2774b8f77094cc827104f55e95df.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R1-4-R1-wbc-4-chromium/attachments/video-00fcd90b391dd4692dd0936a111af3505f88e97e.webm"
                     }
                   ]
                 }
@@ -318,18 +318,18 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1244,
+                  "duration": 1229,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:43.866Z",
+                  "startTime": "2026-12-21T11:54:43.225Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R2-1-R2-plt-3-chromium/attachments/video-be203047f4fa474dee88ece99f58a00e38e8f82d.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R2-1-R2-plt-3-chromium/attachments/video-19f4ebe2ccba3dd1662f8a3f5022e3dd77071aed.webm"
                     }
                   ]
                 }
@@ -358,18 +358,18 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1235,
+                  "duration": 1290,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:45.111Z",
+                  "startTime": "2026-12-21T11:54:44.455Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R2-2-R2-plt-4-chromium/attachments/video-adc7b25b5c7b09251bf2abe5fb8fde20d902d1f5.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R2-2-R2-plt-4-chromium/attachments/video-72df756b1bfd9a5350c5de981b6878dcc2ec31e4.webm"
                     }
                   ]
                 }
@@ -398,18 +398,18 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1245,
+                  "duration": 1217,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:46.347Z",
+                  "startTime": "2026-12-21T11:54:45.746Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R2-3-R2-plt-5-chromium/attachments/video-0aff20c9fa582b03e906a205d58b1062cb5659ff.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R2-3-R2-plt-5-chromium/attachments/video-19e37ebd1d92aa8559f0d4242adbac4e321ed792.webm"
                     }
                   ]
                 }
@@ -438,18 +438,18 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1235,
+                  "duration": 1238,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:47.593Z",
+                  "startTime": "2026-12-21T11:54:46.964Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-1-R3-rbc-4-chromium/attachments/video-e36fac2834877b7bb24e50f18bc63ddc31ec2419.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-1-R3-rbc-4-chromium/attachments/video-18f76133690822b597b53c259a7a63bca029f2c3.webm"
                     }
                   ]
                 }
@@ -478,18 +478,18 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1233,
+                  "duration": 1248,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:48.829Z",
+                  "startTime": "2026-12-21T11:54:48.204Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-2-R3-rbc-5-chromium/attachments/video-75f61d2ce038f58d3f1480a551ca82ecb83be4ae.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-2-R3-rbc-5-chromium/attachments/video-c05eb8582db16ef775a67e138c53702473352003.webm"
                     }
                   ]
                 }
@@ -518,18 +518,18 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1245,
+                  "duration": 1243,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:50.064Z",
+                  "startTime": "2026-12-21T11:54:49.453Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-3-R3-rbc-6-chromium/attachments/video-62294250e9d50b9994851de6ae994b905ef44aa9.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-3-R3-rbc-6-chromium/attachments/video-bd13568ab7c5f63e4b9da198bb3bdcbc7b70752f.webm"
                     }
                   ]
                 }
@@ -558,18 +558,18 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1210,
+                  "duration": 1217,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:51.310Z",
+                  "startTime": "2026-12-21T11:54:50.697Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-4-R3-rbc-7-chromium/attachments/video-04068acbb7d31b742cd721785a47af06306b7cc6.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-4-R3-rbc-7-chromium/attachments/video-a27a312961675c15e08b22b04d6cc1148d6c84de.webm"
                     }
                   ]
                 }
@@ -598,7 +598,7 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 1234,
+                  "duration": 1217,
                   "error": {
                     "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m",
                     "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n    at sendAndExpect (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts:37:271)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts:72:88",
@@ -622,13 +622,13 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:52.521Z",
+                  "startTime": "2026-12-21T11:54:51.916Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-5-R3-rbc-8-chromium/attachments/video-fe9bab75f52fb83e6c86157192df94f672796aa1.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-5-R3-rbc-8-chromium/attachments/video-ef96563dc061636759441e1327c4b81111a2a5d4.webm"
                     },
                     {
                       "name": "error-context",
@@ -672,18 +672,18 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1267,
+                  "duration": 1277,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:53.956Z",
+                  "startTime": "2026-12-21T11:54:53.339Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-6-R3-rbc-9-chromium/attachments/video-685a7ba4dca1427312630cd9199d28967afa0dfb.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R3-6-R3-rbc-9-chromium/attachments/video-d98e26815146a94bda45c45a097acb118ff78d7b.webm"
                     }
                   ]
                 }
@@ -712,18 +712,18 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1245,
+                  "duration": 1231,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:55.303Z",
+                  "startTime": "2026-12-21T11:54:54.697Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-1-R4-T-0-chromium/attachments/video-d93053e260624ca42b5945551aab614f8fe67851.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-1-R4-T-0-chromium/attachments/video-92880315b07a7c06a790883a28e820db41c93cef.webm"
                     }
                   ]
                 }
@@ -752,18 +752,18 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1234,
+                  "duration": 1223,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:56.549Z",
+                  "startTime": "2026-12-21T11:54:55.930Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-2-R4-T-1-chromium/attachments/video-ef33c3ac3a53770d9eb6603667978fd0e08194f3.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-2-R4-T-1-chromium/attachments/video-88bb953c5d214d9600af7f63538ff90105b9ca0d.webm"
                     }
                   ]
                 }
@@ -792,18 +792,18 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1238,
+                  "duration": 1234,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:57.785Z",
+                  "startTime": "2026-12-21T11:54:57.154Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-3-R4-T-39-chromium/attachments/video-16fd30f04477485365bf5e4968de6c0827161c3e.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-3-R4-T-39-chromium/attachments/video-a82178aa8feb20d88f785ff060d87b9710afba2f.webm"
                     }
                   ]
                 }
@@ -832,18 +832,18 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1218,
+                  "duration": 1230,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:47:59.024Z",
+                  "startTime": "2026-12-21T11:54:58.388Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-4-R4-T-40-chromium/attachments/video-b76e9a51e66aa5cabfa9591653610ad929c3f387.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-4-R4-T-40-chromium/attachments/video-9881a8f70466d483b34d91521ab20a03df0d897b.webm"
                     }
                   ]
                 }
@@ -872,18 +872,18 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1233,
+                  "duration": 1240,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:00.243Z",
+                  "startTime": "2026-12-21T11:54:59.620Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-5-R4-T-41-chromium/attachments/video-173ef5fd8b5bfcbc26733a730f734b609c488d16.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-5-R4-T-41-chromium/attachments/video-99602daeb93ae3e7e6fc2a45c0b85abd714e4280.webm"
                     }
                   ]
                 }
@@ -912,18 +912,18 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1211,
+                  "duration": 1235,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:01.477Z",
+                  "startTime": "2026-12-21T11:55:00.861Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-PRI-1-ลำดับสถานะ-R4-R1-chromium/attachments/video-9b57d3eef8f5a7bab972cb15d412a66407a38204.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-PRI-1-ลำดับสถานะ-R4-R1-chromium/attachments/video-1a422f7ed40acf1b4784203b951fbe8bb51dc0d2.webm"
                     }
                   ]
                 }
@@ -952,18 +952,18 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 644,
+                  "duration": 1223,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:02.689Z",
+                  "startTime": "2026-12-21T11:55:02.098Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-MOCK-1-ชื่อไฟล์ไม่ตรงรูปแบบ-chromium/attachments/video-8768abd2aebc58e43d7f7b6cb430b2f5eef8b0ac.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-MOCK-1-ชื่อไฟล์ไม่ตรงรูปแบบ-chromium/attachments/video-812d699bf44ab9adc96c46460c1c8ab9db8179f5.webm"
                     }
                   ]
                 }
@@ -992,7 +992,7 @@
                   "workerIndex": 2,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 1240,
+                  "duration": 1229,
                   "error": {
                     "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m",
                     "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n    at sendAndExpect (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts:37:271)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts:75:23",
@@ -1016,13 +1016,13 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:03.335Z",
+                  "startTime": "2026-12-21T11:55:03.323Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G7-1-G7-ลำดับสถานะหลายเงื่อนไข-chromium/attachments/video-ef00590e9d79a0bc58c3d991ba398ab093e3f782.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G7-1-G7-ลำดับสถานะหลายเงื่อนไข-chromium/attachments/video-d38463a7d8f5ecf1d0ea3b8bd2ee3b74bcf585db.webm"
                     },
                     {
                       "name": "error-context",
@@ -1066,18 +1066,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1258,
+                  "duration": 1255,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:04.773Z",
+                  "startTime": "2026-12-21T11:55:04.750Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-6-R4-T-2-ค่าเพิ่ม--chromium/attachments/video-c35fa0a271737bea8768d6c82e83198385342bad.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-R4-6-R4-T-2-ค่าเพิ่ม--chromium/attachments/video-4fc807692cacdb656218a49b29aecdbda9f8f8f7.webm"
                     }
                   ]
                 }
@@ -1106,18 +1106,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 516,
+                  "duration": 514,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:06.111Z",
+                  "startTime": "2026-12-21T11:55:06.082Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-LOGIN-1-ล็อกอินสำเร็จและออกจากระบบ-chromium/attachments/video-a17e3c4a26389c1b6c1db23d8cbf01e1bcf1ef0a.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-LOGIN-1-ล็อกอินสำเร็จและออกจากระบบ-chromium/attachments/video-0e2fb550e21e1a3d4a6b56e688ea03546c7e7c82.webm"
                     }
                   ]
                 }
@@ -1146,18 +1146,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 509,
+                  "duration": 491,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:06.628Z",
+                  "startTime": "2026-12-21T11:55:06.598Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-LOGIN-2-ล็อกอินรหัสผิด-chromium/attachments/video-9f2491151214d1fc8b7bfb3dd91f8b0e498b5b5f.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-LOGIN-2-ล็อกอินรหัสผิด-chromium/attachments/video-07e0c9041a51d523a54e4a2a882b84804658c32b.webm"
                     }
                   ]
                 }
@@ -1186,18 +1186,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 627,
+                  "duration": 633,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:07.138Z",
+                  "startTime": "2026-12-21T11:55:07.091Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G1-1-G1-ชุด-0-ไฟล์-chromium/attachments/video-babea63ad7df546047df6f7d5d5c777f8db71460.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G1-1-G1-ชุด-0-ไฟล์-chromium/attachments/video-23e480d3ad63113ece87c867e98de3d48c2925a7.webm"
                     }
                   ]
                 }
@@ -1226,18 +1226,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2444,
+                  "duration": 2447,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:07.766Z",
+                  "startTime": "2026-12-21T11:55:07.725Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G1-2-G1-ชุด-30-ไฟล์-เส้น--chromium/attachments/video-18713d9b2a581d0e63b49e51efaf40b8e97bc398.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G1-2-G1-ชุด-30-ไฟล์-เส้น--chromium/attachments/video-2a5ac6d75c72d186ebfd27cb67267b0e8d857ef8.webm"
                     }
                   ]
                 }
@@ -1266,18 +1266,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 658,
+                  "duration": 669,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:10.211Z",
+                  "startTime": "2026-12-21T11:55:10.173Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G1-3-G1-ชุด-31-ไฟล์-chromium/attachments/video-e1331bd1846db15398a461dcc1ea83bdcf8eee92.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G1-3-G1-ชุด-31-ไฟล์-chromium/attachments/video-4b254388831462a6d2a511e898c8a5cacab389a9.webm"
                     }
                   ]
                 }
@@ -1306,18 +1306,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1210,
+                  "duration": 1234,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:10.871Z",
+                  "startTime": "2026-12-21T11:55:10.843Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G1-4-G1-ชุด-1-ไฟล์-เส้นล่าง--chromium/attachments/video-6010fcf4d1a8aa5d1f411d5565b20494c157449f.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G1-4-G1-ชุด-1-ไฟล์-เส้นล่าง--chromium/attachments/video-daeae7adb6696281dd5f22a2b7192589465f6b33.webm"
                     }
                   ]
                 }
@@ -1346,18 +1346,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 831,
+                  "duration": 872,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:12.082Z",
+                  "startTime": "2026-12-21T11:55:12.079Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G2-1-G2-ขนาด-5-242-880-ไบต์-chromium/attachments/video-3d925303f1fa45376bd53e5c26bcb7b751bad0b5.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G2-1-G2-ขนาด-5-242-880-ไบต์-chromium/attachments/video-4f9d9ce08fd29673a41613cc9b8f36d9cb36cba3.webm"
                     }
                   ]
                 }
@@ -1386,18 +1386,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 855,
+                  "duration": 867,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:12.914Z",
+                  "startTime": "2026-12-21T11:55:12.952Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G2-2-G2-ขนาด-5-242-881-ไบต์-chromium/attachments/video-d247c5d53c563926a508b04c4c41b0e86415b67a.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G2-2-G2-ขนาด-5-242-881-ไบต์-chromium/attachments/video-133eeda49c2a3937f0264184b24c0a937718ba9e.webm"
                     }
                   ]
                 }
@@ -1426,18 +1426,18 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 965,
+                  "duration": 950,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:13.770Z",
+                  "startTime": "2026-12-21T11:55:13.820Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G2-3-G2-ชนิดไฟล์ผิด-chromium/attachments/video-365e1f1e81d8f0b3df363e6c4593238aaa93f6fc.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G2-3-G2-ชนิดไฟล์ผิด-chromium/attachments/video-4d62a5b08c319cb78c900e75a3bb48d9c7d02805.webm"
                     }
                   ]
                 }
@@ -1466,7 +1466,7 @@
                   "workerIndex": 3,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 661,
+                  "duration": 642,
                   "error": {
                     "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m",
                     "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts:95:199",
@@ -1490,13 +1490,13 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:14.737Z",
+                  "startTime": "2026-12-21T11:55:14.771Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G2-4-G2-ตัดสินจากนามสกุล-ไม่ตรวจเนื้อไฟล์-chromium/attachments/video-667d047b6a0ffee4faf2997545b3a17da51ad16f.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G2-4-G2-ตัดสินจากนามสกุล-ไม่ตรวจเนื้อไฟล์-chromium/attachments/video-d287d066b8d2ebfa190ce444053012d984a53b16.webm"
                     },
                     {
                       "name": "error-context",
@@ -1540,18 +1540,18 @@
                   "workerIndex": 4,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1299,
+                  "duration": 700,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:15.598Z",
+                  "startTime": "2026-12-21T11:55:15.609Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G3-1-G3-ด่วน-4-ไฟล์-chromium/attachments/video-9b90690be4ed175c2d62ee86f5ee831e8467582b.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G3-1-G3-ด่วน-4-ไฟล์-chromium/attachments/video-cbb555919a3f8e6180c35a9016d2dc71df7329cb.webm"
                     }
                   ]
                 }
@@ -1580,18 +1580,18 @@
                   "workerIndex": 4,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1286,
+                  "duration": 1280,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:16.973Z",
+                  "startTime": "2026-12-21T11:55:16.389Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G3-2-G3-ด่วน-5-ไฟล์-เส้น--chromium/attachments/video-3ad26cb172d8d2e9293615ee1ea0da93fab32201.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G3-2-G3-ด่วน-5-ไฟล์-เส้น--chromium/attachments/video-5c23be4deeb44060a8acfcdc6f90f0251d33b9d8.webm"
                     }
                   ]
                 }
@@ -1606,7 +1606,7 @@
         },
         {
           "title": "TC-G3-3 G3 ด่วน 6 ไฟล์",
-          "ok": true,
+          "ok": false,
           "tags": [],
           "tests": [
             {
@@ -1619,24 +1619,58 @@
                 {
                   "workerIndex": 4,
                   "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 681,
-                  "errors": [],
+                  "status": "failed",
+                  "duration": 643,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts:97:107",
+                    "location": {
+                      "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts",
+                      "column": 107,
+                      "line": 97
+                    },
+                    "snippet": "   95 |       case 'TC-G2-4': { const x=await submit(p,[file('r11_w3_p1.jpg',Buffer.from([0,1,2,3,4]))]); expect(x.status).toBe(201); expect((await waitRows(p,1)).find(r=>r.item==='r11_w3_p1.jpg')?.status).toBe('ALERT'); break; }\n   96 |       case 'TC-G3-1': case 'TC-G3-2': { const count=id.endsWith('1')?4:5; await queue(p,names('urgent_',count).map(n=>file(n)),true); expect((await waitRows(p,count)).every(r=>r.urgent==='true')).toBeTruthy(); break; }\n>  97 |       case 'TC-G3-3': { const x=await submit(p,names('urgent_',6).map(n=>file(n)),true); expect(x.status).toBe(400); expect(await result()).toHaveLength(0); break; }\n      |                                                                                                           ^\n   98 |       case 'TC-G4-1': { await testPost('/api/test/dispatcher',{paused:true}); await queue(p,names('n_',10).map(n=>file(n))); await queue(p,names('u_a',5).map(n=>file(n)),true); await queue(p,names('u_b',5).map(n=>file(n)),true); await testPost('/api/test/dispatcher',{paused:false}); const rr=await waitRows(p,20); const ordered=rr.sort((a,b)=>Number(a.seq)-Number(b.seq)); const urg=ordered.map(r=>r.urgent==='true'); expect(urg.slice(0,4).every(Boolean)).toBeTruthy(); expect(urg[4]).toBeFalsy(); expect(urg.slice(5,9).every(Boolean)).toBeTruthy(); expect(urg[9]).toBeFalsy(); expect(ordered.filter(r=>r.urgent==='true').every(r=>r.seq)).toBeTruthy(); break; }\n   99 |       case 'TC-G4-2': { await testPost('/api/test/dispatcher',{paused:true}); await queue(p,names('u_',5).map(n=>file(n)),true); await testPost('/api/test/dispatcher',{paused:false}); const rr=await waitRows(p,5); expect(rr.every(r=>r.urgent==='true')).toBeTruthy(); break; }\n  100 |       case 'TC-G5-1': { await queue(p,['r11_w1_p1_fail2.jpg','r11_w1_p1_poison.jpg','slide.jpg'].map(n=>file(n))); let rr=await waitRows(p,3); expect(rr.find(r=>r.item==='r11_w1_p1_fail2.jpg')).toMatchObject({status:'OK',attempts:'3'}); expect(rr.find(r=>r.item==='r11_w1_p1_poison.jpg')).toMatchObject({status:'ERROR',attempts:'3'}); expect(rr.find(r=>r.item==='slide.jpg')).toMatchObject({status:'OK',attempts:'1'}); await p.waitForTimeout(10000); rr=await rows(p); expect(rr.find(r=>r.item==='r11_w1_p1_poison.jpg')?.attempts).toBe('3'); break; }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts",
+                        "column": 107,
+                        "line": 97
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n   95 |       case 'TC-G2-4': { const x=await submit(p,[file('r11_w3_p1.jpg',Buffer.from([0,1,2,3,4]))]); expect(x.status).toBe(201); expect((await waitRows(p,1)).find(r=>r.item==='r11_w3_p1.jpg')?.status).toBe('ALERT'); break; }\n   96 |       case 'TC-G3-1': case 'TC-G3-2': { const count=id.endsWith('1')?4:5; await queue(p,names('urgent_',count).map(n=>file(n)),true); expect((await waitRows(p,count)).every(r=>r.urgent==='true')).toBeTruthy(); break; }\n>  97 |       case 'TC-G3-3': { const x=await submit(p,names('urgent_',6).map(n=>file(n)),true); expect(x.status).toBe(400); expect(await result()).toHaveLength(0); break; }\n      |                                                                                                           ^\n   98 |       case 'TC-G4-1': { await testPost('/api/test/dispatcher',{paused:true}); await queue(p,names('n_',10).map(n=>file(n))); await queue(p,names('u_a',5).map(n=>file(n)),true); await queue(p,names('u_b',5).map(n=>file(n)),true); await testPost('/api/test/dispatcher',{paused:false}); const rr=await waitRows(p,20); const ordered=rr.sort((a,b)=>Number(a.seq)-Number(b.seq)); const urg=ordered.map(r=>r.urgent==='true'); expect(urg.slice(0,4).every(Boolean)).toBeTruthy(); expect(urg[4]).toBeFalsy(); expect(urg.slice(5,9).every(Boolean)).toBeTruthy(); expect(urg[9]).toBeFalsy(); expect(ordered.filter(r=>r.urgent==='true').every(r=>r.seq)).toBeTruthy(); break; }\n   99 |       case 'TC-G4-2': { await testPost('/api/test/dispatcher',{paused:true}); await queue(p,names('u_',5).map(n=>file(n)),true); await testPost('/api/test/dispatcher',{paused:false}); const rr=await waitRows(p,5); expect(rr.every(r=>r.urgent==='true')).toBeTruthy(); break; }\n  100 |       case 'TC-G5-1': { await queue(p,['r11_w1_p1_fail2.jpg','r11_w1_p1_poison.jpg','slide.jpg'].map(n=>file(n))); let rr=await waitRows(p,3); expect(rr.find(r=>r.item==='r11_w1_p1_fail2.jpg')).toMatchObject({status:'OK',attempts:'3'}); expect(rr.find(r=>r.item==='r11_w1_p1_poison.jpg')).toMatchObject({status:'ERROR',attempts:'3'}); expect(rr.find(r=>r.item==='slide.jpg')).toMatchObject({status:'OK',attempts:'1'}); await p.waitForTimeout(10000); rr=await rows(p); expect(rr.find(r=>r.item==='r11_w1_p1_poison.jpg')?.attempts).toBe('3'); break; }\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts:97:107"
+                    }
+                  ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:18.260Z",
+                  "startTime": "2026-12-21T11:55:17.670Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G3-3-G3-ด่วน-6-ไฟล์-chromium/attachments/video-be5d70cd9c70b78679b697580c0d41c8c6c60cf4.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G3-3-G3-ด่วน-6-ไฟล์-chromium/attachments/video-f2fafa4ded7c64fda8a4d6857ab14b8bc5662955.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G3-3-G3-ด่วน-6-ไฟล์-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G3-3-G3-ด่วน-6-ไฟล์-chromium/trace.zip"
                     }
-                  ]
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/e2e/tc.spec.ts",
+                    "column": 107,
+                    "line": 97
+                  }
                 }
               ],
-              "status": "expected"
+              "status": "unexpected"
             }
           ],
           "id": "04370c0a5499497d4883-f5fd711e14a593f6aff7",
@@ -1657,21 +1691,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3165,
+                  "duration": 3195,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:18.943Z",
+                  "startTime": "2026-12-21T11:55:18.497Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G4-1-G4-ลำดับ-4-1-chromium/attachments/video-6df873b90aa140715077af27b36fc1ef5a8a6fc7.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G4-1-G4-ลำดับ-4-1-chromium/attachments/video-583937c4fda95c901a48598b0f369b605d8a4c32.webm"
                     }
                   ]
                 }
@@ -1697,21 +1731,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1280,
+                  "duration": 1262,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:22.109Z",
+                  "startTime": "2026-12-21T11:55:21.767Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G4-2-G4-ไม่มีปกติรอ-chromium/attachments/video-393783327e522eeebc238b35a38f58b4d687f473.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G4-2-G4-ไม่มีปกติรอ-chromium/attachments/video-e5b3ffca3154be37f335197d5ef37d1449666bd3.webm"
                     }
                   ]
                 }
@@ -1737,21 +1771,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 14948,
+                  "duration": 15002,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:23.391Z",
+                  "startTime": "2026-12-21T11:55:23.031Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G5-1-G5-ลองซ้ำ-3-ครั้ง-chromium/attachments/video-79972c5cf29c94b9bc3f4ab2f3e1f1ebfa1e0175.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G5-1-G5-ลองซ้ำ-3-ครั้ง-chromium/attachments/video-352e64d12be6b11c29223b6cf9f6a461f2678b34.webm"
                     }
                   ]
                 }
@@ -1777,21 +1811,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3309,
+                  "duration": 3316,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:38.340Z",
+                  "startTime": "2026-12-21T11:55:38.034Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G6-1-G6-P-n-200-chromium/attachments/video-a6a2c0a6841ec8e9f6e7623560f8d109fbe0ed0f.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G6-1-G6-P-n-200-chromium/attachments/video-398bb6f43dfb46a58740162e945a83b0293ed0ea.webm"
                     }
                   ]
                 }
@@ -1817,21 +1851,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3413,
+                  "duration": 3436,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:41.650Z",
+                  "startTime": "2026-12-21T11:55:41.351Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G6-2-G6-P-n-201-→-429-chromium/attachments/video-8fe4ef69fb52260bbb636ecbd8e6582d1086e7b4.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G6-2-G6-P-n-201-→-429-chromium/attachments/video-cce5c507a7a2d73ba9f73957dd8d2f356e4d03b3.webm"
                     }
                   ]
                 }
@@ -1857,21 +1891,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3333,
+                  "duration": 3386,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:45.064Z",
+                  "startTime": "2026-12-21T11:55:44.788Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G6-3-G6-ชุดด่วนไม่นับ-chromium/attachments/video-7fe7a2d69658bd0d36be67ec7ac924ff5d6c30c1.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G6-3-G6-ชุดด่วนไม่นับ-chromium/attachments/video-9c9dc5c9c946aa515935d0c8ef04175d0180e0b4.webm"
                     }
                   ]
                 }
@@ -1897,21 +1931,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3718,
+                  "duration": 3779,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:48.399Z",
+                  "startTime": "2026-12-21T11:55:48.175Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G6-4-G6-กลุ่ม-Retry-After-chromium/attachments/video-d0ee1e77c9d6a162519e22516006f53b0a301ac0.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G6-4-G6-กลุ่ม-Retry-After-chromium/attachments/video-4393d11e1ac8afc99e1f7eb030c477e435895977.webm"
                     }
                   ]
                 }
@@ -1937,21 +1971,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 978,
+                  "duration": 1001,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:52.118Z",
+                  "startTime": "2026-12-21T11:55:51.956Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G8-1-G8-เหตุผล-9-ตัวอักษร-chromium/attachments/video-55af2a03f1723fa4d180e514dc8989125d3904ac.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G8-1-G8-เหตุผล-9-ตัวอักษร-chromium/attachments/video-389789fb0fcee553cae15a0f8c38e3caca939b1b.webm"
                     }
                   ]
                 }
@@ -1977,21 +2011,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1137,
+                  "duration": 1132,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:53.098Z",
+                  "startTime": "2026-12-21T11:55:52.959Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G8-2-G8-เหตุผล-10-ตัวอักษร-เส้น--chromium/attachments/video-fc19c53ad0f0b5f08142362fb00cb87f45b89054.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G8-2-G8-เหตุผล-10-ตัวอักษร-เส้น--chromium/attachments/video-c716da9427064d11b883ac8a9f8f92f23e553b4e.webm"
                     }
                   ]
                 }
@@ -2017,21 +2051,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1916,
+                  "duration": 1937,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:54.236Z",
+                  "startTime": "2026-12-21T11:55:54.093Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G8-3-G8-เหตุผล-11-ตัวอักษร-chromium/attachments/video-5c27834b2b437ae585e3afe9ece6eea4c805c667.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G8-3-G8-เหตุผล-11-ตัวอักษร-chromium/attachments/video-3cee17412627f7ade56ccb990d9e9ab8dab03723.webm"
                     }
                   ]
                 }
@@ -2057,21 +2091,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1485,
+                  "duration": 1515,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:56.153Z",
+                  "startTime": "2026-12-21T11:55:56.031Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G9-1-G9-70-0-ไม่แดง-chromium/attachments/video-bf4585a7349fe85a7048a90e7413c62a7aea0265.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G9-1-G9-70-0-ไม่แดง-chromium/attachments/video-39422ca83fcc14b8089b8cc1df18e188ec0e7082.webm"
                     }
                   ]
                 }
@@ -2097,21 +2131,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1747,
+                  "duration": 1783,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:57.640Z",
+                  "startTime": "2026-12-21T11:55:57.548Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G9-2-G9-แก้ผลแล้วคำนวณใหม่-chromium/attachments/video-64466ef3cdfb50c51648b532bef7a148289f24bf.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G9-2-G9-แก้ผลแล้วคำนวณใหม่-chromium/attachments/video-13c880483b638c82297fbddc694d5e3a84985d20.webm"
                     }
                   ]
                 }
@@ -2137,7 +2171,7 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
                   "duration": 1718,
@@ -2145,13 +2179,13 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:48:59.388Z",
+                  "startTime": "2026-12-21T11:55:59.332Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G9-3-G9-ตัวหาร-0-chromium/attachments/video-bb3b2b69108fb435068e21c898c06b4854bf7c28.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G9-3-G9-ตัวหาร-0-chromium/attachments/video-21e68a2c6d48e527e9fed29a894267037963f442.webm"
                     }
                   ]
                 }
@@ -2177,21 +2211,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1459,
+                  "duration": 1578,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:01.107Z",
+                  "startTime": "2026-12-21T11:56:01.052Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G9-4-G9-ปัดครึ่งขึ้น-chromium/attachments/video-7a882f65313f8ac11f9b28214e0d3d197564c882.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G9-4-G9-ปัดครึ่งขึ้น-chromium/attachments/video-4f9842cdf8fe6f9117479027e433e9c89cfc3304.webm"
                     }
                   ]
                 }
@@ -2217,21 +2251,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1203,
+                  "duration": 1210,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:02.567Z",
+                  "startTime": "2026-12-21T11:56:02.630Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G10-1-G10-okRate-หน่วย-chromium/attachments/video-e06b87c9500c03ac8cb3c549de81a44edea01c4a.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G10-1-G10-okRate-หน่วย-chromium/attachments/video-601c283322b5058ae77d3eb30b5dd2b0f9d7a4ef.webm"
                     }
                   ]
                 }
@@ -2257,21 +2291,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1507,
+                  "duration": 988,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:03.772Z",
+                  "startTime": "2026-12-21T11:56:03.842Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G11-1-G11-CSV-chromium/attachments/video-331d9ef0e502a1dc504db4f2173cf000633113e2.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G11-1-G11-CSV-chromium/attachments/video-9e754c5a19e8c92ad0b7e06bc9a2ab19a266dd59.webm"
                     }
                   ]
                 }
@@ -2297,21 +2331,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1465,
+                  "duration": 1450,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:05.280Z",
+                  "startTime": "2026-12-21T11:56:04.832Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-1-G12-หน่วยอื่นไม่เห็น-chromium/attachments/video-b337805cd0258235e9ad38b23f24fea41e0d3b04.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-1-G12-หน่วยอื่นไม่เห็น-chromium/attachments/video-cd2877f6f4fe9839008fc5bcc4646d5defc06729.webm"
                     }
                   ]
                 }
@@ -2337,21 +2371,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 464,
+                  "duration": 481,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:06.747Z",
+                  "startTime": "2026-12-21T11:56:06.283Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-2-G12-admin1-ส่ง-แก้ไม่ได้-chromium/attachments/video-22ace20cf1487805260cee652e6affaac1286e37.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-2-G12-admin1-ส่ง-แก้ไม่ได้-chromium/attachments/video-71e7a863b273d830b0c4c56bcd95928d820e9b83.webm"
                     }
                   ]
                 }
@@ -2377,21 +2411,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1570,
+                  "duration": 1535,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:07.212Z",
+                  "startTime": "2026-12-21T11:56:06.765Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-5-G12-reviewer1--77e2d-วย-·-staff-เห็นเฉพาะหน่วยตน-chromium/attachments/video-2fec0f850c52d5b09be5ecd72074553143ce1437.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-5-G12-reviewer1--77e2d-วย-·-staff-เห็นเฉพาะหน่วยตน-chromium/attachments/video-1b83667f7fdb478c2c53b43ec892b6be422fffad.webm"
                     }
                   ]
                 }
@@ -2417,7 +2451,7 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
                   "duration": 261,
@@ -2425,13 +2459,13 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:08.783Z",
+                  "startTime": "2026-12-21T11:56:08.301Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-3-G12-staff1-เปิด-telemetry-chromium/attachments/video-d44d1f98f6250fe95a637340795ca37cad5566e7.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-3-G12-staff1-เปิด-telemetry-chromium/attachments/video-8c39da46595021774ccb6d6daa5c556347a598d0.webm"
                     }
                   ]
                 }
@@ -2457,21 +2491,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 246,
+                  "duration": 245,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:09.045Z",
+                  "startTime": "2026-12-21T11:56:08.564Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-4-API-ไม่ล็อกอิน-chromium/attachments/video-3b206d866942089771bc7456553014138480dd74.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-G12-4-API-ไม่ล็อกอิน-chromium/attachments/video-234368b2123bc23366776b9b781d66ccfcdb3a7a.webm"
                     }
                   ]
                 }
@@ -2497,21 +2531,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1537,
+                  "duration": 1512,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:09.292Z",
+                  "startTime": "2026-12-21T11:56:08.810Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-OV-1-ปุ่มแก้ผลเห็นเฉพาะ-reviewer1-chromium/attachments/video-5bc872c7bb97a0ff552d0d5d19fed76165b40c1e.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-OV-1-ปุ่มแก้ผลเห็นเฉพาะ-reviewer1-chromium/attachments/video-c2345a74c30643552270a19485d61fd936d5d894.webm"
                     }
                   ]
                 }
@@ -2537,21 +2571,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 15841,
+                  "duration": 15553,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:10.831Z",
+                  "startTime": "2026-12-21T11:56:10.323Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-RES-1-results-แสดงแถวครบ-chromium/attachments/video-343410120b696b7dd93b5f924a6f0fe1907f51fc.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-RES-1-results-แสดงแถวครบ-chromium/attachments/video-752374b38df6161b3a4bad64e9f13e2f48cc94e7.webm"
                     }
                   ]
                 }
@@ -2577,21 +2611,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 653,
+                  "duration": 683,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:26.673Z",
+                  "startTime": "2026-12-21T11:56:25.878Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-OB-1-Outbox-แถวเริ่มต้น-chromium/attachments/video-01bc252042073cf7ea25473b8e4b17528801efd5.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-OB-1-Outbox-แถวเริ่มต้น-chromium/attachments/video-18e0276e2313dad796657c7862d97b97e8e40781.webm"
                     }
                   ]
                 }
@@ -2617,21 +2651,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 659,
+                  "duration": 1219,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:27.327Z",
+                  "startTime": "2026-12-21T11:56:26.563Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-DISP-1-Dispatcher-ส่ง-Bearer-และบันทึก-header-chromium/attachments/video-6c4c338e9ce2544d6ef0c05c48b4525435f57d2a.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-DISP-1-Dispatcher-ส่ง-Bearer-และบันทึก-header-chromium/attachments/video-c0255464c931d8570e5c76fb41191ae2ed82c267.webm"
                     }
                   ]
                 }
@@ -2657,21 +2691,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 902,
+                  "duration": 903,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:27.987Z",
+                  "startTime": "2026-12-21T11:56:27.783Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-RPT-1-report-ค่าเริ่มต้นและฟิลด์-chromium/attachments/video-508763e33737b77efb19aa3a66f53b15697d62f5.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-RPT-1-report-ค่าเริ่มต้นและฟิลด์-chromium/attachments/video-a9d05ffc029595634c7b3026b7ecd9a07bf87be3.webm"
                     }
                   ]
                 }
@@ -2697,21 +2731,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2598,
+                  "duration": 2593,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:28.890Z",
+                  "startTime": "2026-12-21T11:56:28.687Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-TEL-1-telemetry-admin1-chromium/attachments/video-b12d584573fca033ef4c9070df49286c53d20d1b.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-TEL-1-telemetry-admin1-chromium/attachments/video-4e9818ed697ab6e4ac2ec05bfaa84fddc31b7756.webm"
                     }
                   ]
                 }
@@ -2737,21 +2771,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 331,
+                  "duration": 313,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:31.490Z",
+                  "startTime": "2026-12-21T11:56:31.281Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-HEALTH-1-build-stamp-และ-health-chromium/attachments/video-c2451f91323e8e776180f513d7275b817c275370.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-HEALTH-1-build-stamp-และ-health-chromium/attachments/video-871509136679476fd061e55eda4da5cd5c4334bc.webm"
                     }
                   ]
                 }
@@ -2777,21 +2811,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 251,
+                  "duration": 238,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:31.822Z",
+                  "startTime": "2026-12-21T11:56:31.596Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-TESTAPI-1-Test-API-และ-mock-chromium/attachments/video-7910e70e536d6bd712fc97c200df0135957757bc.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-TESTAPI-1-Test-API-และ-mock-chromium/attachments/video-e2e9ead13a702dc05ca8d90c73e598e6dfe19778.webm"
                     }
                   ]
                 }
@@ -2817,21 +2851,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2576,
+                  "duration": 2586,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:32.074Z",
+                  "startTime": "2026-12-21T11:56:31.835Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-LB-1-LB-กระจาย-upstream-chromium/attachments/video-a86ed76d1522f0caa8725978c110f73b7f24cf8b.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-LB-1-LB-กระจาย-upstream-chromium/attachments/video-daba15574c264a50fc4b83c8e24d8099c1eb793b.webm"
                     }
                   ]
                 }
@@ -2857,10 +2891,10 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 14986,
+                  "duration": 15118,
                   "errors": [],
                   "stdout": [],
                   "stderr": [
@@ -2878,13 +2912,13 @@
                     }
                   ],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:34.652Z",
+                  "startTime": "2026-12-21T11:56:34.422Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-LB-2-Failover-โหมดจำลอง-รันอัตโนมัติ-·-แยกจากเช็ก-GPU--chromium/attachments/video-9804496c0b75dc86bad792cc5b55c71285771db3.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-LB-2-Failover-โหมดจำลอง-รันอัตโนมัติ-·-แยกจากเช็ก-GPU--chromium/attachments/video-684f34a2e2501ca8f4cbeb32fc9f6df4a0ede450.webm"
                     }
                   ]
                 }
@@ -2910,21 +2944,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 310,
+                  "duration": 312,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:49.639Z",
+                  "startTime": "2026-12-21T11:56:49.541Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-BUG-1-BUG-MODE-ไม่มีคำใบ้-chromium/attachments/video-ba16d1d8049770d43a34ac9c13568bce06d04e0e.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-BUG-1-BUG-MODE-ไม่มีคำใบ้-chromium/attachments/video-5a91cc33a82c6cc74a8a6a661cb8300fabc4d61d.webm"
                     }
                   ]
                 }
@@ -2950,21 +2984,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 233,
+                  "duration": 226,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:49.949Z",
+                  "startTime": "2026-12-21T11:56:49.855Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-AI-1-สคริปต์-train-eval-serving-ตาม-DESIGN-chromium/attachments/video-2b7887311756c5e69f2ae5b41bf5cdfcf95f8d9d.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-AI-1-สคริปต์-train-eval-serving-ตาม-DESIGN-chromium/attachments/video-8b536a86f5422e1147a0ea311d42e1713a32bf9a.webm"
                     }
                   ]
                 }
@@ -2990,21 +3024,21 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 5,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 225,
+                  "duration": 228,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T11:49:50.184Z",
+                  "startTime": "2026-12-21T11:56:50.082Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "video",
                       "contentType": "video/webm",
-                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-AI-2-Serving-loadgen-eval-chromium/attachments/video-12c43e6e75e43748e8d5c3ed59ed28936608e27c.webm"
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-a/hw/test/test-results-bug/tc-TC-AI-2-Serving-loadgen-eval-chromium/attachments/video-f89806e3f78b49c255aca1ab7984e8b247e51b5f.webm"
                     }
                   ]
                 }
@@ -3022,11 +3056,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-21T11:47:39.376Z",
-    "duration": 131082.433,
-    "expected": 65,
+    "startTime": "2026-12-21T11:54:37.154Z",
+    "duration": 133231.611,
+    "expected": 64,
     "skipped": 0,
-    "unexpected": 4,
+    "unexpected": 5,
     "flaky": 0
   }
 }
