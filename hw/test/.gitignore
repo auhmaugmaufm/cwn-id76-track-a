@@ -1,0 +1,4 @@
+fixtures/real/size_*
+fixtures/fake/size_*
+node_modules
+test-results

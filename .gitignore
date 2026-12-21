@@ -22,3 +22,11 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+
+# generated test artifacts (recreate with hw/test/fixtures/make_fixtures.py)
+hw/test/fixtures/real/
+hw/test/fixtures/fake/
+hw/test/playwright-report/
+hw/test/test-results/
+hw/app/web/data/
+*.tsbuildinfo
