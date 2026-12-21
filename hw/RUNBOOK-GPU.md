@@ -2,9 +2,9 @@
 
 ทำตามลำดับนี้ตั้งแต่ 0 ถึง 9 ใช้เครื่องเช่าต่อเนื่องหนึ่งครั้ง ห้ามเขียนหรือแก้โค้ดบนเครื่องเช่า
 
-ค่าคงที่ของรอบนี้: Vast label `hw-76a-vul8gd` · tag `hw-76a-vul8gd` · nonce `vul8gdtpa6yj` · examinee `76a` · repo `https://github.com/auhmaugmaufm/cwn-id76-track-a` · worktree หลักฐาน `evidence-live` อยู่ที่ `../ev-a` · SSH key `~/.ssh/cwn76` · image `pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` · 2× RTX 3090 · ราคาไม่เกิน $0.35/ชม. · disk 25 GB.
+ค่าคงที่ของรอบนี้: Vast label `hw-76a-vul8gd` · tag `hw-76a-vul8gd` · nonce `vul8gdtpa6yj` · examinee `76a` · repo `https://github.com/auhmaugmaufm/cwn-id76-track-a` · worktree หลักฐาน `evidence-live` อยู่ที่ `../../ev-a` · SSH key `~/.ssh/cwn76` · image `pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` · 2× RTX 3090 · ราคาไม่เกิน $0.35/ชม. · disk 25 GB.
 
-เพดาน Track A คือ $1.00 ต่อเครื่องและเงินสำรอง $0.50 ห้ามใช้เงินสำรอง เวลาเช่าสูงสุด 2.5 ชม. เตือนผู้ใช้เมื่อค่าใช้จ่ายสะสมถึง $0.70. ตรวจ credit ทุกครั้งที่เปลี่ยน phase และบันทึกค่าใช้จ่าย/เวลาจริงใน `../scratch/cost.md`. เครื่องหยุดคิดค่า GPU เมื่อ destroy เท่านั้น; stop ยังคิดค่า disk.
+เพดาน Track A คือ $1.00 ต่อเครื่องและเงินสำรอง $0.50 ห้ามใช้เงินสำรอง เวลาเช่าสูงสุด 2.5 ชม. เตือนผู้ใช้เมื่อค่าใช้จ่ายสะสมถึง $0.70. ตรวจ credit ทุกครั้งที่เปลี่ยน phase และบันทึกค่าใช้จ่าย/เวลาจริงใน `../../scratch/cost.md`. เครื่องหยุดคิดค่า GPU เมื่อ destroy เท่านั้น; stop ยังคิดค่า disk.
 
 ## เตรียมก่อนเช่า
 
@@ -32,14 +32,14 @@ export VASTAI=/Users/supitchak/Library/Python/3.12/bin/vastai
 
 ## เตรียม upload bundle ใน HOST ก่อนเช่า
 
-สร้าง tarball ก้อนเดียวจากโค้ด `app/ai` และชุดลับ 36 JPG พร้อม `manifest.csv`; ไฟล์ recorder ส่งแยกด้วย scp และต้องตรวจ hash ก่อนรัน. อย่าส่งชุดลับไปที่อื่น. คำสั่งนี้สมมติว่า shell อยู่ที่ `/workspace/cwn76-a/hw` และ source ชุดลับอยู่ตาม path ด้านล่าง.
+สร้าง tarball ก้อนเดียวจากโค้ด `app/ai` และชุดลับ 36 JPG พร้อม `manifest.csv`; ไฟล์ recorder ส่งแยกด้วย scp และต้องตรวจ hash ก่อนรัน. อย่าส่งชุดลับไปที่อื่น. คำสั่งนี้สมมติว่า shell อยู่ที่ `/Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw` และ source ชุดลับอยู่ตาม path ด้านล่าง.
 
 ```bash
 # HOST · phase 0 · เตรียม bundle ก่อน create
-cd /workspace/cwn76-a/hw
-mkdir -p ../scratch
-tar -czf ../scratch/upload-a.tar.gz app/ai -C /Users/supitchak/Works/Workshop/cwn-id76/scratch/p09 hidden_eval
-test -s ../scratch/upload-a.tar.gz
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
+mkdir -p ../../scratch
+tar --exclude=__pycache__ --exclude='*.pyc' --exclude=.pytest_cache -czf ../../scratch/upload-a.tar.gz app/ai -C /Users/supitchak/Works/Workshop/cwn-id76/scratch/p09 hidden_eval
+test -s ../../scratch/upload-a.tar.gz
 test "$(find /Users/supitchak/Works/Workshop/cwn-id76/scratch/p09/hidden_eval -maxdepth 1 -type f -name '*.jpg' | wc -l | tr -d ' ')" = 36
 test -f /Users/supitchak/Works/Workshop/cwn-id76/scratch/p09/hidden_eval/manifest.csv
 shasum -a 256 /Users/supitchak/Works/Workshop/Teching_CWN_DEC2026/05_Final_Homework/t0_kit/recorder.py
@@ -58,15 +58,15 @@ export OFFER_ID
 "$VASTAI" create instance "$OFFER_ID" --image pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime --disk 25 --ssh --direct --label hw-76a-vul8gd
 ```
 
-จาก output กำหนดค่า `INSTANCE_ID` ใน shell host และตรวจสถานะทุกนาทีไม่เกิน 10 นาที. ถ้าไม่เป็น `running` ภายใน 10 นาที ให้ destroy ทันที, เพิ่มแถวใน `../scratch/cost.md` แล้วกลับไป phase 0 หา offer ใหม่. ห้ามใช้ image `vastai/pytorch`.
+จาก output กำหนดค่า `INSTANCE_ID` ใน shell host และตรวจสถานะทุกนาทีไม่เกิน 10 นาที. ถ้าไม่เป็น `running` ภายใน 10 นาที ให้ destroy ทันที, เพิ่มแถวใน `../../scratch/cost.md` แล้วกลับไป phase 0 หา offer ใหม่. ห้ามใช้ image `vastai/pytorch`.
 
 ```bash
 # HOST · phase 1 · รันเมื่อ instance พร้อม; ใส่ instance id จาก create output
 export VASTAI=/Users/supitchak/Library/Python/3.12/bin/vastai
 export INSTANCE_ID
-mkdir -p ../scratch
-"$VASTAI" show instance "$INSTANCE_ID" --raw > ../scratch/start_raw.json
-python3 -c 'import json; p="../scratch/start_raw.json"; d=json.load(open(p)); [d.pop(k,None) for k in ("extra_env","jupyter_token","onstart","ssh_key")]; json.dump(d,open("../scratch/vast_instance_start.json","w"),indent=1)'
+mkdir -p ../../scratch
+"$VASTAI" show instance "$INSTANCE_ID" --raw > ../../scratch/start_raw.json
+python3 -c 'import json; p="../../scratch/start_raw.json"; d=json.load(open(p)); [d.pop(k,None) for k in ("extra_env","jupyter_token","onstart","ssh_key")]; json.dump(d,open("../../scratch/vast_instance_start.json","w"),indent=1)'
 "$VASTAI" show user --raw
 ```
 
@@ -100,8 +100,8 @@ unset GH_EVIDENCE_TOKEN
 ```bash
 # HOST · phase 2 · scp ไฟล์ที่ยืนยัน hash แล้วและ JSON ที่กรอง secret แล้ว
 scp -i ~/.ssh/cwn76 -P "$PORT" /Users/supitchak/Works/Workshop/Teching_CWN_DEC2026/05_Final_Homework/t0_kit/recorder.py "root@$IP:~/recorder.py"
-scp -i ~/.ssh/cwn76 -P "$PORT" ../scratch/vast_instance_start.json "root@$IP:~/vast_instance_start.json"
-scp -i ~/.ssh/cwn76 -P "$PORT" ../scratch/upload-a.tar.gz "root@$IP:~/upload-a.tar.gz"
+scp -i ~/.ssh/cwn76 -P "$PORT" ../../scratch/vast_instance_start.json "root@$IP:~/vast_instance_start.json"
+scp -i ~/.ssh/cwn76 -P "$PORT" ../../scratch/upload-a.tar.gz "root@$IP:~/upload-a.tar.gz"
 ```
 
 ### REMOTE · phase 2 · verify, recorder, upload และ prepare
@@ -151,9 +151,9 @@ echo train > ~/hw/PHASE
 
 ```bash
 # HOST · phase 3 · Terminal สำหรับ dashboard capture บนเครื่องเรา; DASHBOARD_URL ต้องเป็น dashboard ที่เปิดอยู่บน host
-cd /workspace/cwn76-a/hw
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
 export DASHBOARD_URL=http://127.0.0.1:9001
-python3 app/dashboard/capture.py --prefix train --url "$DASHBOARD_URL" --out-dir /workspace/cwn76-a/hw/evidence/gif/train-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
+python3 app/dashboard/capture.py --prefix train --url "$DASHBOARD_URL" --out-dir /Users/supitchak/Works/Workshop/cwn-id76/scratch/frames-a/train-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
 ```
 
 `--prefix` รับ `train|eval|serve` และตั้งชื่อไฟล์เป็น `<prefix>_NNNN.jpg` (ตรงกับ `train_%04d.jpg` ที่ ffmpeg ใช้ใน phase 8); เลขเฟรมต่อจากเลขสูงสุดที่มีใน `--out-dir`. `--remote` ส่งแต่ละเฟรมขึ้น `~/evidence/evidence/live/timelapse/frames` (ค่าเริ่มต้นของ `--remote-dir`) ด้วย scp ใน thread แยก. ใช้ `--duration <วินาที>` ถ้าอยากให้หยุดเอง.
@@ -214,8 +214,8 @@ MODEL=best bash ~/hw/app/ai/serve/cluster.sh
 
 ```bash
 # HOST · phase 4 · Terminal capture สำหรับ phase eval; เปิดหลัง PHASE=eval ก่อนยิงคำขอ
-cd /workspace/cwn76-a/hw
-python3 app/dashboard/capture.py --prefix eval --url "$DASHBOARD_URL" --out-dir /workspace/cwn76-a/hw/evidence/gif/eval-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
+python3 app/dashboard/capture.py --prefix eval --url "$DASHBOARD_URL" --out-dir /Users/supitchak/Works/Workshop/cwn-id76/scratch/frames-a/eval-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
 ```
 
 NGINX เขียน error log ที่ `~/hw/results/serving/nginx_error.log` (ระดับ warn; กำหนดใน `nginx.conf`/`nginx_c1.conf`/`nginx_c2.conf`) คู่กับ `nginx_access.log`; โฟลเดอร์ถูกสร้างใน phase 2 แล้ว ต้องมีก่อนสั่ง `nginx`.
@@ -265,8 +265,8 @@ echo serve > ~/hw/PHASE
 
 ```bash
 # HOST · phase 5 · Terminal capture ช่วง serve (หยุดด้วย Ctrl-C ก่อนเปลี่ยน PHASE=teardown)
-cd /workspace/cwn76-a/hw
-python3 app/dashboard/capture.py --prefix serve --url "$DASHBOARD_URL" --out-dir /workspace/cwn76-a/hw/evidence/gif/serve-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
+python3 app/dashboard/capture.py --prefix serve --url "$DASHBOARD_URL" --out-dir /Users/supitchak/Works/Workshop/cwn-id76/scratch/frames-a/serve-frames --remote "root@$IP" --port "$PORT" --identity ~/.ssh/cwn76 --interval 20
 ```
 
 ```bash
@@ -278,7 +278,7 @@ ssh -i ~/.ssh/cwn76 -N -L 18080:127.0.0.1:8080 -L 19000:127.0.0.1:9000 -p "$PORT
 
 ```bash
 # HOST · phase 5 · ตั้ง env เว็บและเปิด compose; AI_API_KEY ต้อง export จาก shell ก่อน
-cd /workspace/cwn76-a/hw/app
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw/app
 export AI_API_KEY VAST_INSTANCE_ID="$INSTANCE_ID"
 printf '\nAI_MODE=gpu\nAI_BASE_URL=http://host.docker.internal:18080\nAI_API_KEY=%s\nVAST_INSTANCE_ID=%s\n' "$AI_API_KEY" "$VAST_INSTANCE_ID" >> .env
 docker compose up -d web
@@ -290,14 +290,14 @@ docker compose up -d web
 
 ```bash
 # HOST · phase 5 · Terminal A: อัด gpu-e2e.gif ระหว่างส่งชุด 10 รายการ
-cd /workspace/cwn76-a/hw
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
 export WEB_STATE=/path/to/storage-state.json
 python3 app/dashboard/record_gif.py --url http://127.0.0.1:3430/telemetry --seconds 45 --out evidence/gif/gpu-e2e.gif --width 960 --state "$WEB_STATE"
 ```
 
 ```bash
 # HOST · phase 5 · Terminal B: ส่ง 10 รายการแรกเป็นชุดเดียว แล้วสร้าง E2E.md จาก /results
-cd /workspace/cwn76-a/hw
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
 export WEB_PASSWORD
 HIDDEN=/Users/supitchak/Works/Workshop/cwn-id76/scratch/p09/hidden_eval
 python3 app/ai/loadgen/web_batch.py --images "$HIDDEN" --manifest "$HIDDEN/manifest.csv" --count 10 --offset 0
@@ -356,13 +356,13 @@ nginx -t && nginx -s reload
 
 ```bash
 # HOST · phase 6 · Terminal A: อัด gpu-load.gif ระหว่าง c3
-cd /workspace/cwn76-a/hw
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
 python3 app/dashboard/record_gif.py --url http://127.0.0.1:3430/telemetry --seconds 60 --out evidence/gif/gpu-load.gif --width 960 --state "$WEB_STATE"
 ```
 
 ```bash
 # HOST · phase 6 · Terminal B: ส่ง 30 รายการแรกของ ORDER ต่อเนื่อง (web_batch ส่งเป็นชุดเดียว ชุดละ 30)
-cd /workspace/cwn76-a/hw
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
 export WEB_PASSWORD
 HIDDEN=/Users/supitchak/Works/Workshop/cwn-id76/scratch/p09/hidden_eval
 python3 app/ai/loadgen/web_batch.py --images "$HIDDEN" --manifest "$HIDDEN/manifest.csv" --count 30 --offset 0
@@ -391,7 +391,7 @@ nvidia-smi --query-gpu=index,memory.used --format=csv
 
 ```bash
 # HOST · phase 7 · อัด gpu-failover.gif: เริ่มสั่งเมื่อ run_failover ผ่านไปราว 22 วินาที (หน้าโหลดกินเวลาไม่กี่วินาที) ให้ครอบคลุมวินาที 25–45
-cd /workspace/cwn76-a/hw
+cd /Users/supitchak/Works/Workshop/cwn-id76/cwn-id76-track-a/hw
 python3 app/dashboard/record_gif.py --url http://127.0.0.1:3430/telemetry --seconds 25 --out evidence/gif/gpu-failover.gif --width 960 --state "$WEB_STATE"
 ```
 
@@ -430,10 +430,10 @@ ls -lh train.mp4 eval.mp4
 
 ```bash
 # HOST · phase 8 · เก็บ end JSON ที่ scrubbed แล้วส่งเข้า evidence repo
-"$VASTAI" show instance "$INSTANCE_ID" --raw > ../scratch/end_raw.json
-python3 -c 'import json; p="../scratch/end_raw.json"; d=json.load(open(p)); [d.pop(k,None) for k in ("extra_env","jupyter_token","onstart","ssh_key")]; json.dump(d,open("../scratch/vast_instance_end.json","w"),indent=1)'
-scp -i ~/.ssh/cwn76 -P "$PORT" ../scratch/vast_instance_end.json "root@$IP:~/vast_instance_end.json"
-scp -i ~/.ssh/cwn76 -P "$PORT" -r "root@$IP:~/evidence/evidence/live/timelapse/train.mp4" "root@$IP:~/evidence/evidence/live/timelapse/eval.mp4" ../ev-a/evidence/live/timelapse/
+"$VASTAI" show instance "$INSTANCE_ID" --raw > ../../scratch/end_raw.json
+python3 -c 'import json; p="../../scratch/end_raw.json"; d=json.load(open(p)); [d.pop(k,None) for k in ("extra_env","jupyter_token","onstart","ssh_key")]; json.dump(d,open("../../scratch/vast_instance_end.json","w"),indent=1)'
+scp -i ~/.ssh/cwn76 -P "$PORT" ../../scratch/vast_instance_end.json "root@$IP:~/vast_instance_end.json"
+scp -i ~/.ssh/cwn76 -P "$PORT" -r "root@$IP:~/evidence/evidence/live/timelapse/train.mp4" "root@$IP:~/evidence/evidence/live/timelapse/eval.mp4" ../../ev-a/evidence/live/timelapse/
 ```
 
 ```bash
@@ -442,13 +442,13 @@ cp ~/vast_instance_end.json ~/evidence/evidence/live/vast_instance_end.json
 kill -TERM "$(pgrep -f '^python3 recorder.py' | head -1)"
 ```
 
-รอ `~/recorder.log` แสดง exit on signal และ `final_push=ok`; อย่า destroy ก่อน push เสร็จ. บน HOST ดึง results โดยไม่เอา weights แล้ว weights แยกไปที่ `../scratch/weights-a/`:
+รอ `~/recorder.log` แสดง exit on signal และ `final_push=ok`; อย่า destroy ก่อน push เสร็จ. บน HOST ดึง results โดยไม่เอา weights แล้ว weights แยกไปที่ `../../scratch/weights-a/`:
 
 ```bash
 # HOST · phase 8 · rsync results ยกเว้น weights และ scp weights แยก
-mkdir -p results ../scratch/weights-a
+mkdir -p results ../../scratch/weights-a
 rsync -a --exclude 'train/weights/' -e "ssh -i $HOME/.ssh/cwn76 -p $PORT" "root@$IP:~/hw/results/" results/
-scp -i ~/.ssh/cwn76 -P "$PORT" -r "root@$IP:~/hw/results/train/weights" ../scratch/weights-a/
+scp -i ~/.ssh/cwn76 -P "$PORT" -r "root@$IP:~/hw/results/train/weights" ../../scratch/weights-a/
 ```
 
 ตรวจ SHA-256 ของไฟล์ที่ดึงกลับเทียบ heartbeat ล่าสุด; ตรวจ evidence-live มี heartbeat ช่วง teardown และ `final_push=ok`. ตรวจ credit สะสมและบันทึก `cost.md`.
@@ -467,7 +467,7 @@ scp -i ~/.ssh/cwn76 -P "$PORT" -r "root@$IP:~/hw/results/train/weights" ../scrat
 ```bash
 # HOST · phase 9 · destroy แล้วบันทึก instances_empty.txt ใน evidence-live
 "$VASTAI" destroy instance "$INSTANCE_ID" -y
-cd ../ev-a
+cd ../../ev-a
 git pull -q
 ( date -u +%Y-%m-%dT%H:%M:%SZ; "$VASTAI" show instances ) > evidence/live/instances_empty.txt
 ```
