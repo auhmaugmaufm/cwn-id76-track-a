@@ -29,6 +29,18 @@ def answer_for(raw, threshold):
     return counts
 
 
+def find_image(images, image_id):
+    """Hidden-set manifest ids have no extension (files are <id>.jpg); validation ids already include it."""
+    direct = images / image_id
+    if direct.exists():
+        return direct
+    for ext in (".jpg", ".jpeg", ".png"):
+        candidate = images / (image_id + ext)
+        if candidate.exists():
+            return candidate
+    return direct
+
+
 def request_one(item, image, model_name, tag, threshold, token, url):
     sent = timestamp()
     result = {"tag": tag, "id": item["id"], "model": model_name, "request_id": None, "x_upstream": None,
@@ -52,6 +64,8 @@ def request_one(item, image, model_name, tag, threshold, token, url):
         result.update(t_recv=timestamp(), error="timeout")
     except requests.ConnectionError:
         result.update(t_recv=timestamp(), error="connect")
+    except (OSError, requests.RequestException) as exc:  # never crash the whole run; record the failure and move on
+        result.update(t_recv=timestamp(), error=type(exc).__name__)
     except (ValueError, json.JSONDecodeError):
         result.update(t_recv=timestamp(), raw=None, answer=None, error="bad_json")
     return result
@@ -61,7 +75,7 @@ def run(manifest, images, model_name, tag, threshold, token, url):
     ordered = sorted(manifest, key=lambda x: hashlib.sha256(f"{NONCE}:{x['id']}".encode()).hexdigest())
     results = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs = {pool.submit(request_one, item, images / item["id"], model_name, tag, threshold, token, url): item["id"] for item in ordered}
+        jobs = {pool.submit(request_one, item, find_image(images, item["id"]), model_name, tag, threshold, token, url): item["id"] for item in ordered}
         for future in as_completed(jobs):
             results[jobs[future]] = future.result()
     return [results[item["id"]] for item in ordered]
