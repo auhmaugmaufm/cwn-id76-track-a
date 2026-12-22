@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
 """Generate results/cost.md, results/train/COMPARE.md, results/serving/SERVING.md from raw files only."""
-import csv, json, sys, collections
+import csv, json, re, sys, collections
 from pathlib import Path
 HW = Path(__file__).resolve().parents[1]
 R = HW / 'results'
 sys.path.insert(0, str(HW / 'app/ai/eval'))
 from score_val import score, load_jsonl  # noqa: E402
+RO, PM = 'RBC ทับซ้อน/เกาะกลุ่ม ถูกนับขาด', 'Platelet ถูกมองข้าม'
+HIDDEN = {  # ผลการดูภาพด้วยตา (ข้อความเท่านั้น · จำนวนอ่านจาก predictions.jsonl)
+    '276300ed': (RO, 'RBC ขนาดเต็มหลายเซลล์กลางภาพและด้านขวาไม่มีกล่อง'),
+    'dbcc5f56': (PM, 'มี platelet สีม่วงชัดเจนใกล้กลางล่างของภาพ แต่ตอบ plt = 0'),
+    '08d68ca2': (RO, 'RBC ที่ติดกับ WBC ด้านบนและด้านขวาไม่มีกล่อง'),
+    '0f737aa9': (RO, 'กลุ่ม RBC มุมซ้ายบนและเซลล์ใหญ่เหนือ WBC ไม่มีกล่อง'),
+    '47ec7949': (RO, 'RBC สีจางที่ซ้อนกันด้านซ้ายหลายเซลล์ไม่มีกล่อง'),
+    '98c6dfe7': (RO, 'กลุ่ม RBC ด้านซ้ายและเซลล์ใกล้กลางล่างไม่มีกล่อง'),
+    '7dda8e57': (RO, 'กลุ่ม RBC ด้านบนค่อนขวาและแถวที่เรียงต่อกันด้านล่างมีกล่องไม่ครบ'),
+    'c0769d1b': (RO, 'กลุ่ม RBC ที่ซ้อนกันกลางภาพและมุมซ้ายบนมีกล่องไม่ครบ')}
 
 
 def cost():
@@ -81,6 +91,12 @@ def compare():
         L.append(f"| {i[:26]}… | {t['rbc']}/{t['wbc']}/{t['plt']} | {a['rbc']}/{a['wbc']}/{a['plt']} | {d['rbc']:+d}/{d['wbc']:+d}/{d['plt']:+d} | {'; '.join(g)} |")
     L += ['', 'สรุปกลุ่มสาเหตุ (นับจาก 8 ภาพข้างต้น · เป็นการจัดกลุ่มจากทิศทางความต่างของจำนวน ไม่ได้ดูภาพเพื่อยืนยันสาเหตุเชิงภาพ):', '']
     for g, n in groups.most_common(): L.append(f'- {g}: {n} ภาพ')
+    hid = {x['id']: x['answer'] for x in load_jsonl(R / 'quality/predictions.jsonl')}
+    L += ['', f'## ชุดวัดผลลับ: {len(HIDDEN)} ภาพที่ดูด้วยตาแล้วเห็นว่า trained นับผิด', '',
+          '> ผู้ช่วย AI (Claude) ของผู้สอบวาดกล่องจาก `raw` ลงบนภาพครบทั้ง 36 ภาพแล้วดูทีละภาพ · ไม่มีเฉลย จึงเป็นการตัดสินด้วยตา ไม่ใช่ผลคำนวณ', '',
+          '| id | trained rbc/wbc/plt | สิ่งที่เห็นในภาพ | กลุ่มสาเหตุ |', '|---|---|---|---|']
+    for i, (g, note) in HIDDEN.items(): L.append(f"| {i} | {hid[i]['rbc']}/{hid[i]['wbc']}/{hid[i]['plt']} | {note} | {g} |")
+    for g, n in collections.Counter(g for g, _ in HIDDEN.values()).most_common(): L.append(('\n' if g == next(iter(HIDDEN.values()))[0] else '') + f'- {g}: {n} ภาพ')
     # overfitting
     pts = [1, 5, 10, 20, 30, 40, 50]
     vmap = {int(r['epoch']): float(r['val_loss']) for r in vl}
@@ -101,12 +117,21 @@ def compare():
 
 
 def serving():
-    d = json.loads((R / 'serving/summary.json').read_text())
+    d = json.loads((R / 'serving/summary-original.json').read_text())  # ตารางรายขั้นรวม failover · summary.json (schema โจทย์) ค่าเดียวกัน
+    srv = (HW / 'app/ai/serve/server.py').read_text(); clu = (HW / 'app/ai/loadgen/run_load.sh').read_text()
+    conf = (R / 'serving/nginx.conf').read_text()
+    ports = re.findall(r'server 127\.0\.0\.1:(\d+)', conf); mf = sorted(set(re.findall(r'max_fails=\d+ fail_timeout=\w+', conf)))
+    mb = dict(re.findall(r'(c\d)\) restart8101 (\d+)', clu)); mbd = re.search(r'^MAX_BATCH = (\d+)', srv, re.M).group(1); wt = float(re.search(r'^WAIT_SECONDS = (\S+)', srv, re.M).group(1))
+    g0 = sum(p.startswith('81') for p in ports); g1 = sum(p.startswith('82') for p in ports)
     cap = d['capacity']
     lv = collections.defaultdict(list)
     for l in d['levels']: lv[l['config']].append(l)
     L = ['# SERVING · ความจุผู้ใช้พร้อมกัน', '',
-         '> สร้างด้วย `tools/make_p7_docs.py` จาก `results/serving/summary.json` · เกณฑ์ผ่านต่อขั้น: p95 ≤ 500 ms และ error 0 (ตามค่า `pass` ใน summary)', '',
+         '> สร้างด้วย `tools/make_p7_docs.py` จาก `results/serving/summary.json` และ `summary-original.json` · เกณฑ์ผ่านต่อขั้น: p95 ≤ 500 ms และ error rate < 1%', '',
+         '## ค่าที่ตั้ง', '', '| config | process (GPU 0 + GPU 1) | MAX_BATCH | NGINX |', '|---|---|---:|---|',
+         f"| c1 | 1 + 0 | {mb['c1']} | `nginx_c1.conf` · upstream 8101 ตัวเดียว |", f"| c2 | 1 + 0 | {mb['c2']} | `nginx_c2.conf` · upstream 8101 ตัวเดียว |",
+         f"| c3 | {g0} + {g1} | {mbd} | `nginx.conf` · least_conn |", '',
+         f"- micro-batch รอรวมไม่เกิน {wt*1000:g} ms (`WAIT_SECONDS` ใน `server.py`) · NGINX ทุก upstream: `{' / '.join(mf)}` · ที่มา: `app/ai/loadgen/run_load.sh` `app/ai/serve/server.py` `results/serving/nginx*.conf`", '',
          '| config | ความจุ (n สูงสุดที่ผ่าน) |', '|---|---:|']
     for k in ('c1', 'c2', 'c3', 'failover'): L.append(f'| {k} | {cap[k]} |')
     L += ['', f"- c2 ÷ c1 = {cap['c2']/cap['c1']:.2f}", f"- c3 ÷ c2 = {cap['c3']/cap['c2']:.2f}",
@@ -127,6 +152,10 @@ def serving():
           f'- c3: throughput สูงสุด {c3sat:.1f} rps ({c3sat/c2sat:.2f}× ของ c2) · ที่ n=256 p95 {c3[-1]["p95_latency_ms"]:.0f} ms ยังผ่าน → ยังไม่พบคอขวดภายในบันไดที่ทดสอบ',
           f"- failover: ผู้ใช้ {d['levels'][-1]['n']} คน error {d['levels'][-1]['error_rate']} · throughput {d['levels'][-1]['throughput_rps']:.1f} rps",
           '']
+    fo = json.loads((R / 'serving/summary.json').read_text())['failover']
+    L += ['', '## Failover ตามเกณฑ์ของโจทย์ (`failover` ใน `summary.json`)', '', '| ช่วงที่คำขอเริ่ม (วินาทีจาก t0) | error | สตรีมขาด |', '|---|---:|---:|']
+    for w in ('0_30', '30_40', '40_90'): L.append(f"| {w.replace('_', '–')} | {fo['errors_' + w]} | {fo.get('stream_broken_' + w, '—')} |")
+    L += ['', f"- ผล: {'ผ่าน' if fo['pass'] else 'ไม่ผ่าน'} (โจทย์ให้ error ในช่วง 40–90 เป็น 0)"]
     (R / 'serving/SERVING.md').write_text('\n'.join(L) + '\n')
 
 

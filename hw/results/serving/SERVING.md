@@ -1,6 +1,16 @@
 # SERVING · ความจุผู้ใช้พร้อมกัน
 
-> สร้างด้วย `tools/make_p7_docs.py` จาก `results/serving/summary.json` · เกณฑ์ผ่านต่อขั้น: p95 ≤ 500 ms และ error 0 (ตามค่า `pass` ใน summary)
+> สร้างด้วย `tools/make_p7_docs.py` จาก `results/serving/summary.json` และ `summary-original.json` · เกณฑ์ผ่านต่อขั้น: p95 ≤ 500 ms และ error rate < 1%
+
+## ค่าที่ตั้ง
+
+| config | process (GPU 0 + GPU 1) | MAX_BATCH | NGINX |
+|---|---|---:|---|
+| c1 | 1 + 0 | 1 | `nginx_c1.conf` · upstream 8101 ตัวเดียว |
+| c2 | 1 + 0 | 32 | `nginx_c2.conf` · upstream 8101 ตัวเดียว |
+| c3 | 4 + 4 | 32 | `nginx.conf` · least_conn |
+
+- micro-batch รอรวมไม่เกิน 5 ms (`WAIT_SECONDS` ใน `server.py`) · NGINX ทุก upstream: `max_fails=1 fail_timeout=10s` · ที่มา: `app/ai/loadgen/run_load.sh` `app/ai/serve/server.py` `results/serving/nginx*.conf`
 
 | config | ความจุ (n สูงสุดที่ผ่าน) |
 |---|---:|
@@ -72,3 +82,13 @@
 - c3: throughput สูงสุด 827.6 rps (2.63× ของ c2) · ที่ n=256 p95 360 ms ยังผ่าน → ยังไม่พบคอขวดภายในบันไดที่ทดสอบ
 - failover: ผู้ใช้ 128 คน error 0.0 · throughput 535.3 rps
 
+
+## Failover ตามเกณฑ์ของโจทย์ (`failover` ใน `summary.json`)
+
+| ช่วงที่คำขอเริ่ม (วินาทีจาก t0) | error | สตรีมขาด |
+|---|---:|---:|
+| 0–30 | 0 | — |
+| 30–40 | 0 | — |
+| 40–90 | 0 | — |
+
+- ผล: ผ่าน (โจทย์ให้ error ในช่วง 40–90 เป็น 0)

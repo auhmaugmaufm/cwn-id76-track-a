@@ -32,6 +32,11 @@ L = ['# REPORT · แผน vs จริง · แทร็ก A', '',
      '| บล็อก | ขนาด | แผน (นาที) | จริง (นาที, wall) | เริ่ม→จบ (นาทีจากเริ่ม) | ครั้งเรียก | input tok | output tok | worker |', '|---|---|---:|---:|---|---:|---:|---:|---|']
 for r in rows:
     L.append(f"| {r['id']} | {r['size']} | {r['plan']} | {r['end']-r['start']:.1f} | {r['start']:.1f}→{r['end']:.1f} | {r['calls']} | {r['tin']} | {r['tout']} | {r['who']} |")
+w = max(rows, key=lambda r: abs(r['end']-r['start']-r['plan'])); ov = max(rows, key=lambda r: (r['end']-r['start'])/r['plan'])
+L += ['', '## บล็อกที่คลาดจากแผนมากที่สุด', '',
+      f"- **{w['id']}** (ขนาด {w['size']}): แผน {w['plan']} นาที จริง {w['end']-w['start']:.1f} นาที ต่าง {w['end']-w['start']-w['plan']:+.1f} นาที · เหตุ: แผนประเมินตามขนาดงานของคน (S/M/L) แต่ agent ทำบล็อกนี้จบใน {w['calls']} ครั้งเรียก (output {w['tout']} token) ทุกบล็อกขนาด L จึงเร็วกว่าแผนมาก",
+      f"- **{ov['id']}** ใช้เวลาใกล้หรือเกินแผนที่สุด: แผน {ov['plan']} นาที จริง {ov['end']-ov['start']:.1f} นาที · เหตุ: เป็นบล็อก review ที่วนแก้ {ov['calls']} ครั้งเรียก (งานและตรวจสลับกัน) มากกว่าบล็อกอื่นที่เรียกครั้งเดียว",
+      '- รอบหน้า: ประเมินบล็อกเขียนโค้ดจากเวลาจริงในตารางนี้ และเผื่อเวลาให้รอบ review ตามจำนวนรอบแทนขนาดงาน']
 L += ['', f"ผลรวม wall-clock ของ run หลัก: **{max(r['end'] for r in rows):.1f} นาที** เทียบ critical path ตามแผน 480 นาที (ผลรวมแผนรายบล็อก {sum(r['plan'] for r in rows)} นาที)", '', '![gantt-actual](gantt-actual.png)', '',
       '## ทุก run ที่ใช้ (ledger.jsonl ต่อตามเวลา)', '', '| run | ครั้ง | สำเร็จ | input tok | output tok | เวลารวม s |', '|---|---:|---:|---:|---:|---:|']
 by = collections.defaultdict(list)
